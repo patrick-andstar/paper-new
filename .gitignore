@@ -38,8 +38,10 @@ __pycache__/
 **/mmf_v1_pm128*/
 **/raw_dl/
 **/train_raw/
-**/sft_data/
-**/ckpt_lora/
+**/sft_data/*.jsonl
+**/sft_data/bbox_sanity_vis/
+**/ckpt_lora/*/runs/
+**/ckpt_lora/*/images/
 **/merged_*/
 **/official_fvcr_per_ds/
 **/official_fvcr_smoke/

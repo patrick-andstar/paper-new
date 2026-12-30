@@ -1,0 +1,32 @@
+{
+  "seed": 42,
+  "min_box_side": 32,
+  "casia2_per_class": 1000,
+  "fr_enabled": false,
+  "old_domain_n": 2000,
+  "modern_domain_n": 828,
+  "old_to_modern_ratio": 2.415,
+  "total_selected": 2828,
+  "train_n": 2686,
+  "val_n": 142,
+  "train_breakdown": {
+    "casia2": {
+      "au": 950,
+      "tp": 950
+    },
+    "imd2020": {
+      "au": 393,
+      "tp": 393
+    }
+  },
+  "val_breakdown": {
+    "imd2020": {
+      "au": 21,
+      "tp": 21
+    },
+    "casia2": {
+      "au": 50,
+      "tp": 50
+    }
+  }
+}

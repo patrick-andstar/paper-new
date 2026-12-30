@@ -339,7 +339,7 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--skip-sentinel", action="store_true")
     ap.add_argument("--batch-size-vllm", type=int, default=64)
-    ap.add_argument("--batch-size-hf", type=int, default=12)
+    ap.add_argument("--batch-size-hf", type=int, default=32)
     ap.add_argument("--gpu-mem-util", type=float, default=0.85)
     ap.add_argument("--worker-stage", choices=["none", "vllm", "hf"], default="none")
     ap.add_argument("--worker-manifest", default="")
