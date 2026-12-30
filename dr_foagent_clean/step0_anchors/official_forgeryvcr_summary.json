@@ -1,0 +1,163 @@
+{
+  "protocol": {
+    "temperature": 1.0,
+    "seed": 42,
+    "max_tokens": 3072,
+    "max_turns": 5
+  },
+  "is_smoke": false,
+  "total_n": 4148,
+  "format_valid_rate": 0.9993,
+  "avg_turns": 2.453,
+  "tools_called_counts": {
+    "ELA": 2742,
+    "zoom_in": 1831,
+    "NPP": 1453
+  },
+  "total_tool_errors": 0,
+  "total_inference_errors": 0,
+  "per_dataset": {
+    "casia1": {
+      "n": 1720,
+      "n_tp": 920,
+      "n_au": 800,
+      "TP": 824,
+      "FP": 67,
+      "TN": 733,
+      "FN": 96,
+      "ACC": 0.9052,
+      "Class_F1": 0.91,
+      "FPR": 0.0838,
+      "FNR": 0.1043,
+      "AUROC": null,
+      "ECE": null
+    },
+    "coverage": {
+      "n": 200,
+      "n_tp": 100,
+      "n_au": 100,
+      "TP": 89,
+      "FP": 50,
+      "TN": 50,
+      "FN": 11,
+      "ACC": 0.695,
+      "Class_F1": 0.7448,
+      "FPR": 0.5,
+      "FNR": 0.11,
+      "AUROC": null,
+      "ECE": null
+    },
+    "cocoglide": {
+      "n": 1024,
+      "n_tp": 512,
+      "n_au": 512,
+      "TP": 414,
+      "FP": 185,
+      "TN": 327,
+      "FN": 98,
+      "ACC": 0.7236,
+      "Class_F1": 0.7453,
+      "FPR": 0.3613,
+      "FNR": 0.1914,
+      "AUROC": null,
+      "ECE": null
+    },
+    "columbia": {
+      "n": 363,
+      "n_tp": 180,
+      "n_au": 183,
+      "TP": 180,
+      "FP": 39,
+      "TN": 144,
+      "FN": 0,
+      "ACC": 0.8926,
+      "Class_F1": 0.9023,
+      "FPR": 0.2131,
+      "FNR": 0.0,
+      "AUROC": null,
+      "ECE": null
+    },
+    "dso": {
+      "n": 200,
+      "n_tp": 100,
+      "n_au": 100,
+      "TP": 73,
+      "FP": 12,
+      "TN": 88,
+      "FN": 27,
+      "ACC": 0.805,
+      "Class_F1": 0.7892,
+      "FPR": 0.12,
+      "FNR": 0.27,
+      "AUROC": null,
+      "ECE": null
+    },
+    "korus": {
+      "n": 440,
+      "n_tp": 220,
+      "n_au": 220,
+      "TP": 119,
+      "FP": 54,
+      "TN": 166,
+      "FN": 101,
+      "ACC": 0.6477,
+      "Class_F1": 0.6056,
+      "FPR": 0.2455,
+      "FNR": 0.4591,
+      "AUROC": null,
+      "ECE": null
+    },
+    "in_the_wild": {
+      "n": 201,
+      "n_tp": 201,
+      "n_au": 0,
+      "TP": 185,
+      "FP": 0,
+      "TN": 0,
+      "FN": 16,
+      "ACC": 0.9204,
+      "Class_F1": 0.9585,
+      "FPR": null,
+      "FNR": 0.0796,
+      "AUROC": null,
+      "ECE": null
+    }
+  },
+  "classic7_weighted": {
+    "datasets": [
+      "casia1",
+      "coverage",
+      "cocoglide",
+      "columbia",
+      "dso",
+      "korus",
+      "in_the_wild"
+    ],
+    "total_n": 4148,
+    "W_ACC": 0.8177,
+    "W_F1": 0.8249,
+    "Macro_ACC": 0.7985,
+    "Macro_F1": 0.808,
+    "Macro_FPR": 0.254,
+    "Macro_AUROC": null,
+    "Macro_ECE": null
+  },
+  "non_casia1_6": {
+    "datasets": [
+      "coverage",
+      "cocoglide",
+      "columbia",
+      "dso",
+      "korus",
+      "in_the_wild"
+    ],
+    "total_n": 2428,
+    "W_ACC": 0.7558,
+    "W_F1": 0.7647,
+    "Macro_ACC": 0.7807,
+    "Macro_F1": 0.791,
+    "Macro_FPR": 0.288,
+    "Macro_AUROC": null,
+    "Macro_ECE": null
+  }
+}

@@ -1,0 +1,47 @@
+# macOS / Editor / Obsidian local state
+.DS_Store
+.obsidian/
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Large binary weights, caches, images, heatmaps & raw downloads
+*.pth
+*.pt
+*.bin
+*.safetensors
+*.ckpt
+*.npy
+*.npz
+*.zip
+*.tar
+*.tar.gz
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.bmp
+*.webp
+*.log
+
+# AutoDL large runtime artifacts (never commit)
+**/cache_832/
+**/sentinel800_832/
+**/tool_maps/
+**/tool_logs/
+**/mmf_v1_pm128*/
+**/raw_dl/
+**/train_raw/
+**/sft_data/
+**/ckpt_lora/
+**/merged_*/
+**/official_fvcr_per_ds/
+**/official_fvcr_smoke/
+**/mmf_v1_per_ds/
+**/1base_zeroshot_smoke50/

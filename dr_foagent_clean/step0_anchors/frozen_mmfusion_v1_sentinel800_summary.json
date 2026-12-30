@@ -1,0 +1,52 @@
+{
+  "suite": "sentinel800",
+  "total_n": 800,
+  "total_tiled": 0,
+  "per_dataset": {
+    "nist16_s300": {
+      "n": 300,
+      "n_tp": 150,
+      "n_au": 150,
+      "TP": 77,
+      "FP": 47,
+      "TN": 103,
+      "FN": 73,
+      "ACC": 0.6,
+      "Class_F1": 0.562,
+      "FPR": 0.3133,
+      "FNR": 0.4867,
+      "AUROC": 0.6116,
+      "ECE": 0.1313
+    },
+    "sid_set_s500": {
+      "n": 500,
+      "n_tp": 250,
+      "n_au": 250,
+      "TP": 93,
+      "FP": 45,
+      "TN": 205,
+      "FN": 157,
+      "ACC": 0.596,
+      "Class_F1": 0.4794,
+      "FPR": 0.18,
+      "FNR": 0.628,
+      "AUROC": 0.649,
+      "ECE": 0.0987
+    }
+  },
+  "weighted": {
+    "datasets": [
+      "nist16_s300",
+      "sid_set_s500"
+    ],
+    "total_n": 800,
+    "W_ACC": 0.5975,
+    "W_F1": 0.5104,
+    "Macro_ACC": 0.598,
+    "Macro_F1": 0.5207,
+    "Macro_FPR": 0.2467,
+    "Macro_AUROC": 0.6303,
+    "Macro_ECE": 0.115
+  },
+  "note": "Sentinel-800 samples are HF official 832x PNGs (reference thermometer only)."
+}
