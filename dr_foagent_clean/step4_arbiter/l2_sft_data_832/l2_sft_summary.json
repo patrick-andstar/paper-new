@@ -1,0 +1,41 @@
+{
+  "canvas_size": 832,
+  "std_rgb": 4.1556,
+  "std_phys": 1.8015,
+  "raw_disagreements": {
+    "Q2-FP": 328,
+    "Q2-FN": 461,
+    "Q3-FP": 572,
+    "Q3-FN": 372
+  },
+  "k_per_quad": 328,
+  "n_train": 1117,
+  "n_val": 195,
+  "train_by_quad": {
+    "Q2-FP": 279,
+    "Q2-FN": 279,
+    "Q3-FP": 280,
+    "Q3-FN": 279
+  },
+  "val_by_quad": {
+    "Q3-FN": 49,
+    "Q2-FP": 49,
+    "Q2-FN": 49,
+    "Q3-FP": 48
+  },
+  "train_by_ds": {
+    "lorenzo_splicing": 441,
+    "autosplice": 346,
+    "ultraedit_reg": 330
+  },
+  "val_by_ds": {
+    "lorenzo_splicing": 77,
+    "ultraedit_reg": 57,
+    "autosplice": 61
+  },
+  "train_by_crop_src": {
+    "rgb_box": 530,
+    "phys_peak": 559,
+    "center70": 28
+  }
+}

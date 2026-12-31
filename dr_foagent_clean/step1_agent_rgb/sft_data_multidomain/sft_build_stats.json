@@ -1,0 +1,58 @@
+{
+  "seed": 42,
+  "min_box_side": 32,
+  "casia2_per_class": 1000,
+  "fr_enabled": false,
+  "aigc_enabled": true,
+  "aigc_name": "magicbrush",
+  "old_domain_n": 2000,
+  "modern_ps_n": 828,
+  "aigc_n": 1200,
+  "modern_domain_n": 2028,
+  "old_to_modern_ratio": 0.986,
+  "total_selected": 4028,
+  "pre_split_breakdown": {
+    "casia2": {
+      "au": 1000,
+      "tp": 1000
+    },
+    "imd2020": {
+      "au": 414,
+      "tp": 414
+    },
+    "magicbrush": {
+      "au": 600,
+      "tp": 600
+    }
+  },
+  "train_n": 3826,
+  "val_n": 202,
+  "train_breakdown": {
+    "casia2": {
+      "au": 950,
+      "tp": 950
+    },
+    "magicbrush": {
+      "au": 570,
+      "tp": 570
+    },
+    "imd2020": {
+      "au": 393,
+      "tp": 393
+    }
+  },
+  "val_breakdown": {
+    "imd2020": {
+      "au": 21,
+      "tp": 21
+    },
+    "casia2": {
+      "au": 50,
+      "tp": 50
+    },
+    "magicbrush": {
+      "au": 30,
+      "tp": 30
+    }
+  }
+}

@@ -361,6 +361,9 @@ def main() -> None:
     ap.add_argument("--model-path", required=True)
     ap.add_argument("--tag", required=True, help="e.g. 1base_zeroshot, lora_step100, lora_final")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--manifest", default="", help="Optional custom manifest JSON (e.g. full NIST16/SID-Set)")
+    ap.add_argument("--suite-name", default="", help="Suite name for --manifest (defaults to manifest stem)")
+    ap.add_argument("--out-dir", default="", help="Optional output directory override")
     ap.add_argument("--skip-sentinel", action="store_true")
     ap.add_argument("--batch-size-vllm", type=int, default=64)
     ap.add_argument("--batch-size-hf", type=int, default=32)
@@ -372,21 +375,39 @@ def main() -> None:
     args = ap.parse_args()
 
     if args.worker_stage != "none":
-        ds_order = CLASSIC7 if args.worker_suite == "classic7" else SENTINEL800
-        recs = select_records(Path(args.worker_manifest), args.limit, ds_order)
+        mpath = Path(args.worker_manifest)
+        if args.worker_suite == "classic7":
+            ds_order = CLASSIC7
+        elif args.worker_suite == "sentinel800":
+            ds_order = SENTINEL800
+        else:
+            raw_m = json.loads(mpath.read_text(encoding="utf-8"))
+            ds_order = list(dict.fromkeys(r["dataset"] for r in raw_m))
+        recs = select_records(mpath, args.limit, ds_order)
         if args.worker_stage == "vllm":
             run_stage_vllm(args.model_path, recs, Path(args.worker_out), args.batch_size_vllm, args.gpu_mem_util)
         else:
             run_stage_hf(args.model_path, recs, Path(args.worker_out), args.batch_size_hf)
         return
 
-    out_dir = STEP1_ROOT / "eval_runs" / (f"{args.tag}_smoke{args.limit}" if args.limit > 0 else args.tag)
+    out_dir = (
+        Path(args.out_dir)
+        if args.out_dir
+        else (STEP1_ROOT / "eval_runs" / (f"{args.tag}_smoke{args.limit}" if args.limit > 0 else args.tag))
+    )
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    suites = [("classic7", STEP0_ROOT / "classic7_manifest.json", CLASSIC7)]
-    s8_manifest = STEP0_ROOT / "sentinel800_manifest.json"
-    if not args.skip_sentinel and s8_manifest.is_file():
-        suites.append(("sentinel800", s8_manifest, SENTINEL800))
+    if args.manifest:
+        mpath = Path(args.manifest)
+        sname = args.suite_name or mpath.stem
+        raw_m = json.loads(mpath.read_text(encoding="utf-8"))
+        ds_order = list(dict.fromkeys(r["dataset"] for r in raw_m))
+        suites = [(sname, mpath, ds_order)]
+    else:
+        suites = [("classic7", STEP0_ROOT / "classic7_manifest.json", CLASSIC7)]
+        s8_manifest = STEP0_ROOT / "sentinel800_manifest.json"
+        if not args.skip_sentinel and s8_manifest.is_file():
+            suites.append(("sentinel800", s8_manifest, SENTINEL800))
 
     for sname, mpath, ds_order in suites:
         vllm_out = out_dir / f"{sname}_vllm.json"

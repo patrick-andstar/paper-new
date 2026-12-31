@@ -24,15 +24,19 @@
 - [x] `2B` 分歧样本剖析与后验逐样本纠偏：查明 `flat (m_max < 0.25)` 仅 91 张且 `82.4%` 为 `CocoGlide` 内部互搏，真正留给 Arbiter 的 **313 张（`+7.55%`）残余错题主战场中有 `80.2%`（251/313）落在强峰/弱框对比度与 `Q2-FN` 冲突**
 - [x] `Gate 2` 已完成 Phase 1 后验审核与 Phase 2 `Agent-Arbiter` 双专家（Neon + Astra）融合方案定稿
 
-**Step 3（Phase 2A）：上游 P0-1 收口与全 9 集原生缓存（待执行）**
-- [ ] `3A` 新开独立目录运行多域均衡小样本 SFT（传统 PS + 500–800 对带真实局部框的零泄漏公开局部 Diffusion 编辑集），永久保留 Phase 1 `lora_step50/100/168`，横向择优锁定统一上游 `Agent-RGB`（红线：Classic-7 `>=82%` / 融合 `>=86%` 且 `Sentinel SID-Set` FNR `<=20%`, ACC `>=84%`）
-- [ ] `3B` 压测原生 `NIST16` 超大真图（12–24MP）滑窗聚合口径，改造 `run_frozen_mmfusion_v1.py` 基于原生概率图 `M` 落盘 `peak_roi_xyxy` 与 **`832×832` 无损压缩 PNG 热力图**（全 9 集仅 ~1.5–2 GB，不做 `128` 放大；Classic-7 顺手 ~5 分钟重跑补齐统一格式），并完成全量原生 `NIST16 (1,440)` + `SID-Set (20,000)` 双路上游缓存
+**Step 3（Phase 2A）：上游 `SID-Set` 域偏置治本修复与原生缓存准备（优先前置 `3A-v2` 拉齐全 9 集大盘）**
+- [x] `3A-v1` 导出零泄漏 `MagicBrush` Turn-1 `600:600`（剔除 45 张 `CocoGlide` COCO ID，统一 `500×500`），完成首轮多域 LoRA SFT（`CASIA2 1k:1k + IMD2020 414:414 + MagicBrush 600:600 = 4,028` 条，永久保留 Phase 1 `lora_step50/100/168`），暂锁 **`md_step200`**（Classic-7 单分支 `82.67%` / 融合 `Aligned 86.02%` / Macro FPR `13.98%` / Oracle `93.42%`；`SID-Set` 排序力 `AUROC` 升至 `0.9378` [最优阈值 `~89%`]，但因训练集画质低清且传统 PS 占比仍偏高，默认 `0` 线 ACC 仅 `77.00%`、FNR `41.6%`）
+- [ ] `3A-v2` **上游 `Agent-RGB` 高清局部扩散多域均衡重训（当前最高优先级，从训练集治本、绝不在偏置阈值上硬挪制造跷跷板）**：新开独立目录引入 **`TGIF2_flux1dev`**（WIFS 2024/JIS 2026，FLUX.1-dev `-sp` 局部拼接子集保证背景 100% 真图、带精确 mask、剔除 CocoGlide 重叠 ID）+**本机 4090D 开源 `SDXL-Inpainting` 对独立 `1024px` 自然真图原位生成 `600–800` 张面积 `5%–25%` 精确局部重绘图**（彻底避开真假反转的 `OmniEdit` 且零接触 `OpenSDI / SID_Set`），与传统 PS（`CASIA2 + IMD2020`）按近 **`1:1`** 多域均衡配比微调，目标是 **Classic-7 单分支稳守 `>=82.0%`（融合 `>=86.0%`, FPR `<=15.0%`）的同时，把占全 9 集 `78.2%` 权重的 `SID-500` 默认 `0` 线 ACC 直接拉回 `>=84.0%`（FNR `<=22%`）**，消除 `Q4-FN` 死区
+- [x] `3B-1` 改造 `run_frozen_mmfusion_v1.py` 补齐 Classic-7 全量原生 `peak_roi_xyxy` + `832×832` 无损压缩 PNG 热力图（`164 MB`，逐集 Diff `0.00%`）；完成原生 `SID-Set` 20,000 张流式原字节导出与 `NIST16` 清单构建；完成 `native_sidset_s500` 物理探针（`ACC 66.0%, AUROC 0.7554, 0 tiled`）
+- [ ] `3B-2` 压测原生 `NIST16` 超大真图（12–24MP）滑窗聚合口径，并在 `3A-v2` 上游与 `4C-v2` 裁决器定版后跑完原生全量 `NIST16 (1,440)` + `SID-Set (20,000)` 双路上游缓存
 
-**Step 4（Phase 2B）：VLM 裁决器 `Agent-Arbiter` 与全 9 集终局盲测（待执行）**
-- [ ] `4A` **L0 标量对照**（纯 CPU，L2 LR + 浅层 GBDT，仅用脱敏内生特征）摸清非视觉上限
-- [ ] `4B` **L1 Zero-Shot 摸底**：基于裸 `Qwen3-VL-4B-Instruct` 优先实测三图统一 **`832×832`**（`2,028` tokens，与底座同尺对齐），同步保留三图统一 **`512×512`**（`768` tokens）降档备选；HF 1-step prefill (`z_arb`) 并列对比 Residual Logit Arbitration 与 Hard Override，若在 Classic-7 上净超 `Aligned` 与 L0 达标则直接锁死零训练版本
-- [ ] `4C` **L2 轻 LoRA SFT（条件触发，仅当 L1 未达标）**：避开 `MMFusion` 五大训练集/9-bench/P0-1 已用源，从 HF 一键可拉干净源挖 100% 真实分歧做 2×2 四格均衡（`Q1=0%`），单卡 `bs=1, grad_accum=16, lr=1e-5` 轻训（先 10-step 冒烟实测 `832×832 × 3` 显存，扛得住就锁 `832`，爆 24GB 红线则一键切 `512×512 × 3`）并严控 `val_FPR` 与单边跟风率
-- [ ] `Gate 3` 锁定最终上游权重、裁决模型与无标签 `std` 标尺后一次性盲测全 9 集（25,588 张），主表透明汇报 Classic-7、全 9 集与严格未见 20,640 张子集，并补跑 `Raw / Classic-7 / Full-9` `std` 敏感度与视觉消融表
+**Step 4（Phase 2B）：VLM 裁决器 `Agent-Arbiter` 与全 9 集终局盲测（经 Neon+Astra 红队双盲审计修订为纯视觉 `832` 路线）**
+- [x] `4A` **L0 标量对照**（纯 CPU，L2 LR + 浅层 GBDT，禁用 `file_ext`/分辨率/库名）：5-Fold `85.83%` / LODO `85.32%`，全线低于 `Aligned 86.02%`，证实纯标量不可分、必须引入多视图视觉仲裁
+- [x] `4B` **L1 Zero-Shot 摸底（含 6 标量 Prompt 旧版）**：裸 `Qwen3-VL-4B-Instruct` 实测 **`832×832 × 3` 全面优于 `512×512 × 3`**（`832`: `z_arb AUROC 0.7131`, Residual `86.21% [+0.19%]`, FPR `11.49%`; `512`: `AUROC 0.7095`），但净增 `< +1.0%`
+- [x] `4C-v1` **首版 L2 轻 LoRA SFT（ms-swift 8-token 模板 + 6 标量 Prompt + 视觉全冻结，负结果与红队法医复盘完成）**：`832×832 × 3` 峰值显存仅 `15.53 GiB`，Classic-7 仅 `86.26%–86.36%`（`SID-500` `78.40%`）。Neon + Astra 联合重算揭露核心真相：**全体 `D` 的 `0.7131` 被 `Aligned-RIGHT (705张)` 拉高，在真正决定涨分的 `Aligned-WRONG (307张)` 上 `L1/L2` 的 `AUC` 仅 `0.4791 / 0.4558`**；OLS 回归证实 Prompt 里的 6 个上游数字解释了 `z_arb` `55.0%` 方差（标量回声在 `307` 张错题上 `AUC=0.3188` 反向毒杀裁决），**剥离标量回声后的纯视觉残差在 `307` 张错题上真实 `AUC` 立刻跳回 `0.6412`**
+- [ ] `4B-Probe` **10 分钟零训练双探针（先验证再动训练，直锁输入与底座）**：① **探针 A（去标量纯视觉 3-View）**：裸 `4B` 在 `832×832 × 3` 下彻底删掉 Prompt 中 `a, b, Conflict, m_max, area_gt05, delta` 六个数字，直测 `Aligned-WRONG (307)` 条件 AUROC 是否从 `0.4791` 跳回 `0.64+`；② **探针 B（取证底座原生裁剪）**：无标量零训练测 `ForgeryVCR/GRPO` 在原生 1:1 高清局部裁剪 `View 2 (L)` 上的真实视觉天花板
+- [ ] `4C-v2` **新版纯视觉 `832×832 × 3` L2 裁决器（彻底砍掉 `512`，与 `3A-v2` 定版上游联动）**：① 若探针 A 过关，锁定**纯 3 图无上游标量输入**切断数字捷径；② **重造高信噪比大训练集并彻底与 `3A-v2` 分家**（踢掉 `ultraedit_reg`、禁复用上游 `MagicBrush / TGIF2`；训练池用 `gokaygokay/object_removal` + `COCO_Inpaint` [剔除 CocoGlide/TGIF2 重叠 ID] + 严洗后 `lorenzo_splicing` 纯拼接，**完整留出 `AutoSplice` 作为独立 LOSO 跨源验证集**；用真实分歧主干 [sample_weight 均衡] + 上游难例扩充至 **`2,500–4,000` 条**）；③ 原生 PyTorch 单步训练且**训练-推理公式 100% 同构**（`Direct-only BCE` 基线 + 去常数漂移同构联合损失 `BCE(z_arb, y) + λ * m_dis * BCE(z_sum + γ * z_arb, y)`，非分歧 Hard Cases 强制 `m_dis=0` 不进残差项）；④ **全程直上 `832×832 × 3`**（仅先跑 10 步显存冒烟），跑 1–2 档稳健视觉解冻（`LLM LoRA + Aligner + ViT 顶层 2 层`），监控面板强制盯死**跨源验证集 `Aligned-WRONG` 条件 AUROC 与净翻转数**
+- [ ] `Gate 3` 锁定经 `3A-v2` 补强拉齐 `SID-Set` 零点的唯一上游权重、定版 `832` 纯视觉 `L2-v2` 裁决器与无标签 `std` 标尺后，一次性盲测全 9 集（25,588 张），主表透明汇报 Classic-7、全 9 集与严格未见 20,640 张子集，并补跑 `Raw / Classic-7 / Full-9` `std` 敏感度与去标量/视图消融表
 
 ---
 
@@ -365,75 +369,116 @@ flowchart TD
 
 ---
 
-## Phase 2 实施计划：上游收口、VLM `Agent-Arbiter` 与全 9 集大考（2026-12-31 审核定稿）
+## Phase 2 实施计划：上游治本收口、纯视觉 `832` `Agent-Arbiter` 与全 9 集大考（2026-12-31 联合红队审计修订定稿）
 
-> 本章节整合 Neon 与 Astra 双盲独立设计精华，主动剥离重型去重/死链数据集/多余路由开关与多套 NLL 温度等过度防御项，仅保留会直接影响精度、泛化、显存安全与论文防线的硬核设计。
+> 本章节整合 Neon 与 Astra (`gpt-6.3-astra high`) 双盲红队审计结论及用户对齐决策：将占全 9 集 `78.2%` 权重的 **`SID-Set` 上游域偏置治本修复（`3A-v2`）前置为最高优先级**；裁决器 `Agent-Arbiter` 全面转向**去上游标量纯视觉 3-View + 全程锁定 `832×832 × 3`（彻底砍掉 `512`）+ 扩容干净多域训练池 + 独立跨源验证集 + 训练/推理同口径对齐**，先跑 10 分钟零训练双探针验证后再正式开训。
 
 ### 1. Phase 1 -> Phase 2 交接硬底线（前置已锁）
-1. **上游权重只读保护**：永久保留 Phase 1 全部产出（`sft_data/`、`ckpt_lora/`、`lora_step50 / 100 / 168` 绝不删除或覆写），Phase 2 所有新训练与新数据均在独立目录展开，最终横向择优。
+1. **上游权重只读保护与磁盘容量管理**：永久保留 Phase 1 与 `3A-v1` 全部 LoRA adapter（`sft_data/`、`ckpt_lora/`、`ckpt_lora_multidomain/`，仅 `1.1 GB`，随时 1 分钟 `swift export` 无损重建）及三个核心对照 merged 权重（`lora_step50 / lora_step168 / md_step200`）；清理非核心历史 merged 副本（`lora_step100 / md_step100 / md_step240`）回血 `~25 GB`（可用空间从 `45 GB` 扩至 `~70 GB`），后续每轮新训练测完非优步数随手删 merged 仅留 adapter，所有新训练与新数据均在独立目录展开。
 2. **双引擎与幽灵框清零**：上游继续沿用 `vLLM` 吐框 + `HF` 精确 `z_rgb` 主判；合并脚本已强制在 `hf_pred_fake == False` 时清空下游 `pred_boxes`。
 3. **脚本预修完成态**：`build_sft_jsonl.py` 已补齐 `--fr-dir / --aigc-dir` 域内严格 1:1、832 缓存路径短哈希防同名覆盖及满屏框预警；`audit_dual_branch_quadrants.py` 已去重等权规则行、移除格式/分辨率分桶、支持多套 `std` 预设与全 9 集通用规模（无 `4148` 硬编码）。
 
 ---
 
-### 2. Phase 2A：上游 P0-1 修复与全 9 集原生缓存（Step 3A / 3B）
+### 2. Phase 2A：上游 `SID-Set` 域偏置治本修复与全 9 集原生缓存（Step 3A-v1 / 3A-v2 / 3B）
 
-#### Step 3A — 修复 P0-1（多域均衡小样本 SFT）
-- **根因与补训约束**：纯传统 PS 域 SFT 将 `SID-Set` 零点左推致 `FNR 41.2%~44.0%`（尽管 `AUROC` 反升至 `0.9318~0.9344`）。实查 `SID-Set` 为**局部 Diffusion 编辑/重绘**（中位篡改框面积仅占全图 `5.2%–6.5%`），因此新目录 `step1_agent_rgb/sft_data_multidomain/` 中的 `--aigc-dir` 必须选用 **HF 一键可拉、带真实局部 mask/bbox 的公开局部 Diffusion 编辑集**（如剔除 `CocoGlide` 512 个 COCO ID 的 `MagicBrush` 或独立公开局部编辑源，并与下文 L2 备用源错开），**严禁塞入整图 AIGC 合成集或伪造满屏框**。
-- **数据配比与训练**：保留原轻量传统 PS 集（`CASIA2 1,000:1,000 + IMD2020 414:414`）+ **500–800 对**严格域内 1:1 局部 Diffusion 编辑样本；沿用 Phase 1 单卡配置（`lr=1e-5 ~ 1.5e-5`, 1 epoch, 新目录 `ckpt_lora_multidomain`）。
-- **验收与择优**：要求 **Classic-7 单分支守住 `~82%+`（双分支融合 `>= 86%`）且 `Sentinel sid_set_s500` FNR 压回 `<= 20%`（ACC `>= 84%`）**；与既有 `lora_step50 / 168` 横向对比后锁定唯一上游 `Agent-RGB` 权重。
+#### Step 3A-v1（已完成归档）— 初轮多域 SFT (`md_step100 / 200 / 240`)
+- 在 `CASIA2 1k:1k + IMD2020 414:414` 基础上混入 `MagicBrush` Turn-1 `600:600`（剔除 45 张 `CocoGlide` COCO ID，统一 `500×500`），`md_step200` 将 Classic-7 单分支推至 `82.67%`（最优阈值恰好落于 `+0.00`）、融合 `Aligned 86.02%`（Macro FPR `13.98%`），`SID-500` 排序力 `AUROC` 推高至 **`0.9378`**（最优阈值下可达 `~89%`）。
+- **核心遗留问题（P0 战略瓶颈）**：`SID-Set` 占全 9 集 **`78.2%`（20,000 / 25,588）** 权重；按当前 `md_step200` 实测（Classic-7 `86.02%`、`SID-500` 融合 `77.80%`、`NIST16` 约 `78%`），全 9 集加权仅约 **`79.14%`**（落后论文 `~82.46%` 达 `-3.32%`），且 `SID-500` 大量假图落在 `Q4-FN`（两分支均判真，完全旁路裁决器）。
+- **域偏置定量诊断（为何不能靠挪阈值，必须改训练集）**：
+  - 盘上逐样本 `z_rgb` 分布核查证实：`1base_zeroshot` 上 `Classic-7` 均分 `+4.96`（最优线 `+4.50`），`SID-500` 均分 `-0.65`（最优线 `-3.50`）；微调后 `lora_step168 / md_step200` 把 `Classic-7` 最优线精准拉回 `+0.00`，但 `SID-500` 最优线仍留在 `-2.75 ~ -2.0`（真图均分 `-4.0`、假图均分 `+0.9`，最优线 ACC 高达 **`88.8%–89%`**，默认 `0` 线却跌至 `77.0%`）；
+  - 全局偏置调整已实证为典型**跷跷板**（左移 `+1.5` 救 `SID-Set` 会直接把 Classic-7 FPR 拉爆至 `34.6%`）；**严禁在推理偏置/阈值上打补丁，必须从上游训练集配方彻底治本**。
+
+#### Step 3A-v2（当前最高优先级，前置执行）— 高清局部扩散多域均衡重训
+- **诊断 `3A-v1` 未拉齐零点的两个训练集根因**：
+  1. **画质/分辨率不匹配**：`SID-Set` 全为 `1024px` 级清澈自然摄影图 + 仅占全图 `5.2%–6.5%` 面积的精细局部扩散重绘；而 `3A-v1` 中的 `MagicBrush` 仅为 `500×500` 老式 DALL-E 2 糊图，模型遇到 `1024px` 极清晰、95% 未改动自然图仍下意识判真；
+  2. **域间比例仍偏老域**：`3A-v1` 中传统 PS（`2,828` 条）仍是低清 `MagicBrush`（`1,200` 条）的 `2.36` 倍，老域依然主导了决策零点。
+- **新训练集配方（独立目录 `step1_agent_rgb/sft_data_multidomain_v2/`，采用方案 A，彻底避开真假反转的 `OmniEdit` 与 `OpenSDI`）**：
+  - **现代局部扩散源 1（现成高质量 FLUX.1 局部拼接）**：从 `KhangTruong/Tampered-Images-Combined-Dataset-2` 仅提取 **`TGIF2_flux1dev`**（WIFS 2024 / JIS 2026，`1,986:1,986`，`-sp` 局部拼接子集保证非编辑区 100% 原始真图、带官方精确二值 mask、同尺寸 `640×480`、零 `SID_Set` 接触、按 COCO ID 剔除一切 `CocoGlide` 重叠样本，按独立底图 `1:1` 切分，仅留 mask 面积 `1%–45%` 样本）；
+  - **现代局部扩散源 2（本机 4090D 开源 `SDXL-Inpainting` 原位生成 `1024px` 精确局部重绘）**：选取独立 `>=1024px` 自然开源真图（严格零接触 `SID_Set` / 9-bench / L2 裁决池），按独立底图 1:1 切分真/假池，在假池原图上随机生成面积 `5%–25%` 局部前景/区域 mask，用开源 `SDXL-Inpainting` 仅对 mask 内部重绘并按软边/掩码原位合回原图（**非编辑区 100% 保持原始相机像素、同编码/同分辨率 100% 对称、精确二值 mask 与 `bbox` 100% 确凿**），生成 `600–800` 对并抽检反画目检；
+  - **多域近 `1:1` 均衡配比**（严控传统 PS 不压倒现代局部扩散）：传统 PS 侧 `CASIA2 800:800 + IMD2020 414:414`（共 `2,428` 条）+ 现代局部扩散侧 `本地 1024px SDXL-Inpaint 600:600 + TGIF2_flux1dev 400:400 + MagicBrush 200:200`（共 `2,400` 条），合计约 `4,828` 条，新目录 `ckpt_lora_multidomain_v2/` 沿用单卡轻 `lr=1e-5 ~ 1.5e-5`、`save_steps=50`、`--save_only_model true` 训 1 epoch；
+  - **强制双域验收门控（拒绝跷跷板）**：新权重必须同时满足 ① **Classic-7 单分支 `>= 82.0%`、双分支融合 `>= 86.0%`、Classic-6 Macro FPR `<= 15.0%`**；② **`Sentinel sid_set_s500` 默认 `0` 线单分支 ACC `>= 84.0%`（FNR `<= 22%`）、原生 `native_sidset_s500` 双分支融合 `>= 84.5%`**；横向对比既有 `lora_step50 / md_step200` 锁定唯一最优上游权重（彻底保留未见 `20,640` 张 `NIST16 + SID-Set` 盲测集零触碰）。
 
 #### Step 3B — 原生全量 `NIST16 (1,440)` 与 `SID-Set (20,000)` 双路缓存
 - **大真图滑窗防爆压测**：全量跑原生 `NIST16` 前，先以 `--smoke-largest 20` 专测 12–24MP 超高清真图在 `max(tile_dets)` 下的极值误报风险，必要时对比 `max` 与保守聚合（如 `top-2 mean`）并锁定唯一物理聚合口径。
-- **原生峰框 + `832×832` 无损热力图直存（零二次放大失真）**：改造 `run_frozen_mmfusion_v1.py`，在原生全分辨率概率图 `M` 上计算空间统计量与连通域积分能量 Top-1 框（4 个整数 `peak_roi_xyxy` 写入 JSON），同时直接将原生 `M` 按等比+灰边下采样存为 **`832×832 uint8` 无损压缩 PNG 热力图**（单张 ~40–80 KB，全 9 集 25,588 张仅约 `1.5–2 GB`，彻底放弃 `128×128` 放大方案；无论 View 3 跑 `832×832` 还是降档 `512×512` 均只缩不放）。对 Classic-7 全量 4,148 张顺手重跑一次 `MMFusion v1`（~5 分钟）补齐同样格式，一劳永逸、全流程 100% 统一渲染口径。
-- **全量缓存**：串行跑完原生 `NIST16` + `SID-Set` 的冻结 `MMFusion v1` 与定版 `Agent-RGB` 缓存。
+- **原生峰框 + `832×832` 无损热力图直存（已完成 `3B-1`）**：在原生全分辨率概率图 `M` 上计算空间统计量与连通域积分能量 Top-1 框（`peak_roi_xyxy`），同时直接将原生 `M` 按等比+灰边下采样存为 **`832×832 uint8` 无损压缩 PNG 热力图**（单张 ~40–80 KB，全 9 集仅 ~1.5–2 GB，零放大失真）。
+- **全量缓存（`3B-2`）**：待 `3A-v2` 锁定最终上游权重后，串行跑完原生 `NIST16 (1,440)` + `SID-Set (20,000)` 的冻结 `MMFusion v1` 与定版 `Agent-RGB` 缓存。
 
 ---
 
-### 3. Phase 2B：VLM 裁决器 `Agent-Arbiter` 完整架构（Step 4A / 4B / 4C）
+### 3. Phase 2B：纯视觉 `832` VLM 裁决器 `Agent-Arbiter` 完整架构（Step 4A / 4B / 4B-Probe / 4C-v2）
 
-#### 3.1 底座锁定与唯一极简路由
-- **底座**：锁死干净的**原版 `Qwen3-VL-4B-Instruct`**（不加载任何上游 adapter、不沿用 `ForgeryVCR/GRPO`、不扩 8B、不做 GRPO 裁决器消融），最大限度保留通用视觉先验并切断同源确认偏误。
-- **单一干净路由**：仅对**双分支分歧样本 `D (pred_rgb != pred_phys)`** 触发裁决（Classic-7 约 `24.5%`，全 9 集预计 `21%–27%`）；所有一致样本（`Q1 / Q4`）直接旁路保留 `Aligned` 结果（彻底砍掉灰区 `G` 复杂分支，`SID-Set` 漏检靠上游 P0-1 治本）。
+#### 3.1 底座选型（由 10 分钟探针实证锁定）与唯一极简路由
+- **候选底座（先探针摸底，不拍脑袋预设）**：
+  - **主候选**：干净原版 **`Qwen3-VL-4B-Instruct`**（与上游 `Agent-RGB` 权重 100% 独立、无同源确认偏误）；
+  - **对照探针**：现有唯一具备像素级取证预训练的 **`ForgeryVCR/GRPO`**（上游只看过整图缩放版，从未看过原生未缩放 1:1 高清局部裁剪 `View 2 (L)`）；先在 `4B-Probe` 花 4 分钟做无标量零训练摸底，按 **`Aligned-WRONG` 条件 AUROC** 的真实差距决定最终 L2 底座（不扩 8B、不做 GRPO 裁决器）。
+- **单一干净路由**：仅对**双分支分歧样本 `D (pred_rgb != pred_phys)`** 触发裁决（Classic-7 约 `24.5%`，全 9 集预计 `21%–27%`）；所有一致样本（`Q1 / Q4`）直接旁路保留 `Aligned` 结果（`SID-Set` 的 `Q4-FN` 死区由上游 `3A-v2` 治本解决）。
 
-#### 3.2 3 图视觉证据协议与双向原生高清裁剪（优先实测 `832×832` 底座对齐档，保留 `512×512` 备选档）
-按 `Qwen3-VL` `32×32 px/token` 精确画布预算，三张视图统一等比缩放+固定灰边（`G` 与 `H` 共用同一 letterbox 变换，确保与原图及框坐标 100% 像素对齐），**优先实测与上游 `Agent-RGB` 底座同尺度的三图统一 `832×832` 方案，若 24GB 显存（尤其 L2 训练）或速度/收益不划算则一键降档至三图统一 `512×512`**：
+#### 3.2 3 图视觉证据协议与双向原生高清裁剪（全程锁死 `832×832 × 3`，彻底砍掉 `512`）
+经 `L1` 与 `L2-v1` 实测验证：① `832×832 × 3` 全面优于 `512×512 × 3`（`512` 会糊掉高清局部裁剪中的细微伪影，导致调参误判）；② `832×832 × 3` 在 24GB 4090D 上推理仅占 `9.86 GiB`、LoRA 训练仅占 `15.53 GiB`，显存余量充足。**故正式彻底砍掉 `512` 降档与快筛路线，全程唯一锁定 `832×832 × 3` (`MAX_PIXELS=1003520`, `2,028` visual tokens)**：
 
-| 槽位 | 图像内容与纯净规则 | 主测档（底座对齐，`MAX_PIXELS=1003520`） | 备选安全档（`MAX_PIXELS=262144`） |
-| :--- | :--- | :---: | :---: |
-| **View 1 (`G`)** | 全局原图（**100% 纯净原图，不画人工框线**） | `832 × 832` (`676` tok) | `512 × 512` (`256` tok) |
-| **View 2 (`L`)** | **100% 未缩放原图**双向高清裁剪（**纯净无框线**） | `832 × 832` (`676` tok) | `512 × 512` (`256` tok) |
-| **View 3 (`H`)** | 原生物理热力图叠图（由 `832×832` 无损 PNG 直接叠绘，零放大失真）：**阈值渐进透明**（`pm < 0.20` 100% 透明，`>= 0.20` 线性渐进橙红 `max_alpha=0.50`），**仅在 H 上画 2px 青色细框**标出外扩 clamp 后实际裁剪区域 `crop_xyxy` | `832 × 832` (`676` tok) | `512 × 512` (`256` tok) |
-| **总计** | **L1 Zero-Shot 推理两档均可在 24GB 上直接实测对比；L2 训练先跑 10-step 显存冒烟测 `832×832`，若逼近/触发 24GB OOM 则一键切 `512×512`** | **`2,028` visual tokens** | **`768` visual tokens** |
+| 槽位 | 图像内容与纯净规则 | 唯一锁定画布（`MAX_PIXELS=1003520`） |
+| :--- | :--- | :---: |
+| **View 1 (`G`)** | 全局原图（**100% 纯净原图，不画人工框线**，与 `H` 共用同一 letterbox 变换） | `832 × 832` (`676` tok) |
+| **View 2 (`L`)** | **100% 未缩放原图**双向高清裁剪（**纯净无框线**，看真实像素边界与纹理） | `832 × 832` (`676` tok) |
+| **View 3 (`H`)** | 原生物理热力图叠图（由 `832×832` 无损 PNG 直接叠绘，零放大失真）：**阈值渐进透明**（`pm < 0.20` 100% 透明，`>= 0.20` 线性渐进橙红 `max_alpha=0.50`），**仅在 H 上画 2px 青色细框**标出外扩 clamp 后实际裁剪区域 `crop_xyxy` | `832 × 832` (`676` tok) |
+| **总计** | **L2 训练解冻视觉层前仅跑 2 分钟 10-step 显存冒烟确认 `<= 21.5 GiB`，直接稳跑 `832`** | **`2,028` visual tokens** |
 
 - **双向原生高清裁剪算法**：
   1. **`RGB=FAKE` 且存在合法非满屏框（面积 `< 0.95`）**：取面积最大有效单框映回未补边原图，外扩 **`1.5×`**（最小边长 `max(128, 0.20 * min(W, H))`，越界做边界 clamp）直接从原生原图裁剪，并将实际裁剪框 `crop_xyxy` 画回 View 3 (`H`) 的青色细框；
-  2. **`RGB=REAL` 无框（`Q2-FN / Q3-FP`）及极少数判假无框/满屏兜底**：对原生物理概率图 `M` 做 `3×3` 高斯平滑，取 `thr = max(0.50, 0.60 * max(M_s))` 二值化，按 8-邻域**连通域积分能量** $\sum M_s$ 选 Top-1 连通域包围框（抗 1px 孤立热噪点），外扩 **`1.75×`**（最小边长 `max(128, 0.20 * min(W, H))`，越界 clamp 并记录 `crop_xyxy` 画回 `H`）从原生原图裁剪；若 `max(M_s) < 0.25` 或分量近满屏，退化为居中 `70%` 窗口；**物理反裁时 `delta` 必须强制置 `NA`（防热点自相关）**。
+  2. **`RGB=REAL` 无框（`Q2-FN / Q3-FP`）及极少数判假无框/满屏兜底**：对原生物理概率图 `M` 做 `3×3` 高斯平滑，取 `thr = max(0.50, 0.60 * max(M_s))` 二值化，按 8-邻域**连通域积分能量** $\sum M_s$ 选 Top-1 连通域包围框（抗 1px 孤立热噪点），外扩 **`1.75×`**（最小边长 `max(128, 0.20 * min(W, H))`，越界 clamp 并记录 `crop_xyxy` 画回 `H`）从原生原图裁剪；若 `max(M_s) < 0.25` 或分量近满屏，退化为居中 `70%` 窗口。
 
-#### 3.3 脱敏结构化 Prompt 与零 Fallback 精确合流协议
-- **严禁泄漏字段**：Prompt 中**零出现** `file_ext / is_jpeg`、绝对像素分辨率、`dataset_name`、`Q` 编号或文件名（`Columbia` 与 `SID-Set` 呈 180° 反向后缀-标签绑定）。
-- **仅传 6 个纯内生字段**：冲突方向（`RGB=FAKE vs Phys=REAL` 或反向）、对齐分数 `a, b`（展示时截断至 `[-6, +6]`）、`m_max`、`area_gt05`、`delta (in_box_mean - out_box_mean 或 NA)`；配合 3 条直指 P0-2 主战场的视觉查验指引（区分自然高频纹理假红峰 vs 扩散弱响应局部伪影 vs 高清大图小面积 PS 拼接）。
-- **零 Fallback 极速打分**：沿用 Phase 1 **HF 1-step prefill (`logits_to_keep=1, use_cache=False`)**，在模板末尾拼接 `<answer>` 直接提取全词表 `z_arb = float32(logit("fake") - logit("real"))`（批量推理前跑 50 张 `bs>1` vs `bs=1` 数值一致性断言；先按极简协议直跑 L1，若日志暴露裸 4B 词表格式异常再按需微调）。
-- **合流机制（单次 prefill 零成本并列产出）**：
-  - 统一定义对齐基础分 $z_{\text{aligned}} \equiv \tilde{z}_{\text{sum}} = \frac{z_{\text{rgb}}}{\sigma_{\text{rgb}}} + \frac{z_{\text{phys}}}{\sigma_{\text{phys}}}$（与下方保护带 $|\tilde{z}_{\text{sum}}| < 1.2$ 精确同尺度，无 2 倍系数歧义）。
-  - **主推：Residual Logit Arbitration（残差视觉仲裁）**
+#### 3.3 纯视觉去标量 Prompt 与零 Fallback 精确合流协议（核心修订）
+- **为何必须剥离旧版 Prompt 中的 6 个上游数字（红队法医铁证）**：
+  - 对 `L1-832` 与 `L2-v1` 的逐样本 OLS 分解证实：旧版 Prompt 传入的 `a, b, Conflict, m_max, area_gt05, delta` 解释了 `z_arb` 高达 **`R² = 0.5500`（`r = 0.7416`）** 的方差；由于外部残差合流已经使用 `z_aligned = a + b`，内部再剧透 `a, b` 导致裁决器偷懒复读标量，在真正决定涨分的 **`Aligned-WRONG (307张)` 上 `L1/L2` 的 `AUC` 被毒杀至 `0.4791 / 0.4558`**（标量回声项 `AUC = 0.3188 / 0.2178`），而剥离标量回声后的纯视觉残差 `AUC` 立刻反弹至 **`0.6412 / 0.6554`**。
+- **新版主协议 — 纯视觉 3-View Prompt（彻底切断数字捷径）**：
+  - **严禁泄漏字段**：Prompt 中**零出现** `file_ext / is_jpeg`、绝对分辨率、`dataset_name`、`Q` 编号或文件名；
+  - **彻底删去上游数字结论**：**不再向 Prompt 传入 `a, b, Conflict, m_max, area_gt05, delta`**（物理热力图强度与空间对应已由 `View 3 (H)` 与青色裁剪框直接视觉呈现），仅保留三视图说明 + 3 条像素取证查验指引（区分自然高频纹理假红峰 vs 局部扩散微弱伪影 vs 高清大图局部 PS 拼接边界），迫使裁决器输出与 `z_aligned` **真正正交互补的独立视觉判决分 `z_arb`**（旧版含 6 标量 Prompt 仅保留为论文消融对照）。
+- **零 Fallback 极速打分与合流机制**：
+  - 沿用 **HF 1-step prefill (`logits_to_keep=1, use_cache=False`)**，模板末尾拼 `<answer>` 直接提取 `z_arb = float32(logit("fake") - logit("real"))`；
+  - 统一定义对齐基础分 $z_{\text{aligned}} \equiv z_{\text{sum}} = \frac{z_{\text{rgb}}}{\sigma_{\text{rgb}}} + \frac{z_{\text{phys}}}{\sigma_{\text{phys}}}$，主推 **Residual Logit Arbitration**：
     $$z_{\text{final}} = z_{\text{aligned}} + \gamma \cdot \frac{z_{\text{arb}} - b_{\text{arb}}}{\sigma_{\text{arb}}}$$
-    VLM 拿不准时平滑退回强基线 `Aligned`，确凿看清伪影或自然纹理时果断翻盘，Zero-Shot 阶段极稳且保底 AUROC；
-  - **对照：Hard Override**（路由样本直接判 `z_arb > 0`），并离线附报高悬殊分歧保护带 `$|\tilde{z}_{\text{sum}}| < 1.2$`（覆盖 `99.4%–99.7%` 残差，避开 `96%–100%` 已对高悬殊样本）对照；论文定性展示（Qualitative Figure）另跑短理由生成，不进主评测。
+    同步附报 **Hard Override** 与保护带 `$|z_{\text{sum}}| < 1.2$` 对照。
 
-#### 3.4 三阶验证阶梯（L0 -> L1 -> 条件触发 L2）
-1. **L0 — 纯标量轻量分类器对照（纯 CPU，3 秒）**：仅用脱敏内生特征（`a, b, m_max, m_p95, m_mean, area_gt05, log1p(peak_to_noise), delta, delta_na_flag`）在 Classic-7 上跑 5-fold / LODO 的 L2 LogisticRegression + 浅层 GBDT（`max_depth=2`），测出“不看图光靠数字”的上限基线。
-2. **L1 — Zero-Shot 裸 `Qwen3-VL-4B-Instruct` 三图摸底（优先测 `832×832 × 3`，对比 `512×512 × 3`）**：零训练直接上阵 Classic-7 摸底。若全流量净超 `Aligned` 与 L0 标量基线 **`>= +1.0%`** 且宏 FPR 增量 `<= 1.0%`、编辑域 FNR 增量 `<= 2.0%`，**直接锁定零训练 VLM Arbiter 跳过 L2**（彻底零二阶泄漏、零过拟合，最干净顶会方案）。
-3. **L2 — 条件触发：零二阶泄漏真实分歧轻 LoRA SFT（仅当 L1 未达标）**：
-   - **唯一真红线（防二阶泄漏）**：严禁使用 `MMFusion v1` 预训练见过的五大库（`CASIA2`、`IMD2020`、`FantasticReality`、`TampCOCO`、`compRAISE`）、9-bench 测试集与 P0-1 已用源；按 **“HF 镜像一键可拉、零死链、自带真假对”** 原则选取 1–2 个干净双域源（如 `AutoSplice` + 易拉干净 PS/编辑源，不做重型局部特征去重，仅做明文官方 ID 排除与基础完整性校验）；
-   - **100% 真实分歧 + 2×2 胜方均衡**：0% 人造反事实；跑冻结上游收集真实分歧，按 **`Q2-FP / Q2-FN / Q3-FP / Q3-FN` 各 25%** 严格均衡采样（总计 `~1,000–1,600` 条，`Q1=0%` 极简起步，按 `85/15` 切 `train / val`）；
-   - **24GB 单卡 `ms-swift` 配方**：
-     `--model <Qwen3-VL-4B-Instruct> --train_type lora --freeze_vit true --freeze_aligner true --freeze_llm false --target_modules all-linear --lora_rank 16 --lora_alpha 32 --lora_dropout 0.05 --torch_dtype bfloat16 --attn_impl sdpa --gradient_checkpointing true --per_device_train_batch_size 1 --gradient_accumulation_steps 16 --max_length <2560 for 832 / 1280 for 512> --learning_rate 1e-5 --warmup_ratio 0.05 --adam_beta1 0.9 --adam_beta2 0.95 --weight_decay 0.1 --num_train_epochs 1 --save_steps 25 --eval_steps 25 --save_only_model true`；
-   - **显存档位实测与防 `E018–E023` 早停监控**：正式训前先用 `832×832 × 3` 跑 10-step 显存冒烟，若峰值显存稳定 `<= 22.5 GiB` 则直接锁死 `832×832 × 3`，若逼近/触发 24GB OOM 则一键切换为 `512×512 × 3`；每 25 步在验证集盯紧 `val_FPR` 与单边跟风率（单边跟风 `> 80%` 或 FPR 恶化超过参考基线立刻早停）。
+#### 3.4 验证阶梯与新版 `L2 v2` 修订协议（L0/L1/L2-v1 已归档 -> `4B-Probe` -> `4C-v2`）
+1. **已完成历史对照归档（`L0` / `L1-6scalar` / `L2-v1`）**：
+   - `L0` 纯标量 5-Fold `85.83%` / LODO `85.32%` 全败于 `Aligned 86.02%`；
+   - `L1-6scalar` (`832`): `D` 总 AUROC `0.7131`，但 `Aligned-WRONG (307)` 仅 `0.4791`，Classic-7 `86.21% (+0.19%)`；
+   - `L2-v1`（ms-swift 8-token + 6 标量 + 冻视觉 + `ultraedit_reg` 脏池）：实质仅做温度压缩（`Spearman=0.9574`），Classic-7 `86.26%–86.36%`（`Aligned-WRONG` 跌至 `0.4558`，`C6 AUROC` 反跌至 `0.9074`），`SID-500` `78.40%`。
+2. **`4B-Probe`（10 分钟零训练双探针，立即先跑、先验后训）**：
+   - **探针 A（去标量纯视觉 3-View 探针，~6 分钟）**：裸 `Qwen3-VL-4B-Instruct` 在 `832×832 × 3` 上彻底删掉 Prompt 里 6 个数字，直跑 Classic-7 `D=1,012` 与 `SID-500` `D=157`，重点验收：① `Aligned-WRONG (307)` 条件 AUROC 是否从 `0.4791` 跳回 `0.64+`；② 接回 `z_aligned` 后 Classic-7 `W_ACC` 与 `C6 AUROC` 是否同步正增益；
+   - **探针 B（取证视觉底座原生裁剪探针，~4 分钟）**：同口径无标量零训练跑 `ForgeryVCR/GRPO` 看原生 1:1 高清局部裁剪 `View 2 (L)`（并对比 3-View），直接量化专业取证视觉编码器在 `Aligned-WRONG` 上的天花板优势。
+3. **`4C-v2`（新版纯视觉 `832×832 × 3` L2 裁决器，五大硬性重构）**：
+   - **重构 1 — 重建干净扩容多域训练集并与 `3A-v2` 彻底分家（解决小样本死锁与脏源污染）**：
+     - **彻底剔除弱源/同源**：删除双上游盲猜的 `ultraedit_reg`、淘汰 `lorenzo_splicing` 歧义样本（仅保留严格白名单纯自然拼接子集），**严禁复用上游 `3A-v1 / 3A-v2` 已用过的 `MagicBrush / TGIF2_flux1dev / 本地 1024px SDXL-Inpaint`**，也严禁接触 MMFusion 五大预训练库与 9-bench；
+     - **精选 HF 已核实可直拉且标签/mask 100% 确凿的独立干净多域源（基于定版 `3A-v2` 上游重刷缓存）**：
+       - **训练池（3 源）**：① **`gokaygokay/object_removal`**（21,376 对，同尺寸原图+移除图+官方 mask/bbox，按独立底图 `1:1` 切分）；② **`COCO_Inpaint`**（`KhangTruong` 内 4,000 张带精确 mask，剔除与 `CocoGlide / TGIF2` 重叠的 COCO ID，独立底图 `1:1`）；③ 严格白名单清洗后的 **`lorenzo_splicing`** 纯拼接子集；
+       - **独立 LOSO 跨源验证源（全程零训练接触）**：完整锁死留出 **`howlyu/autosplice_vlm`（`855:855` 严格 disjoint `base_id`，DALL-E 2 局部编辑）** 作为跨源验证集；
+       - **放弃“两分支 AUROC 均 `>=0.65`”的一刀切过滤**，改为核验“标签/mask 100% 纯净 + 至少一支具备有效辨识力并产生真实可解分歧 + 独立源验证有效”；
+     - **因采用纯视觉输入（不看 `a, b`），彻底打破“只能靠极稀缺 `1:1:1:1` 严格分歧图”的体量死锁**：
+       - 不再为了迁就最小瓶颈象限（如 `Q2-FP`）白白截断扔掉其他象限好数据，改为在 Loss 中用 **`sample_weight`** 平衡四格权重（保证总体真:假 `1:1` 且 RGB 赢 : 物理赢 ≈ `1:1`）；
+       - 训练集由 **真实分歧样本（主干）+ 上游高价值难例/边界错题（Hard Cases，覆盖 `RGB` 或 `Phys` 低置信边界与局部细节错题）** 共同构成，**干净样本量扩充至 `2,500–4,000` 条**，确保解冻视觉层吃得饱、不背诵单库纹理。
+   - **重构 2 — 独立跨源验证集（彻底替代同源随机切分 `val_l2`）**：
+     - 严禁再从训练源内部随机切 15% 作为晋级验证集（L2-v1 已实证同源 `val_AUROC` 虚涨而 OOD 零提升）；
+     - 强制使用训练全程零接触的 **`AutoSplice`（`855:855`）** 作为 **Leave-One-Source-Out（LOSO）跨源验证集**，模型选型与早停只认跨源验证集的真实提升。
+   - **重构 3 — 原生 PyTorch 单步训练 + 训练/推理 100% 同构公式（根除常数漂移与 Hard Cases 污染）**：
+     - 废弃 `ms-swift` 8-token 文本模板 SFT，改写原生 PyTorch 训练脚本 `train_arbiter_l2_margin.py`（末尾拼 `<answer>`、`logits_to_keep=1, use_cache=False`，直取 `z_arb = float32(logit("fake") - logit("real"))`）；
+     - **先跑纯视觉主基线（Direct-only BCE）**：$\mathcal{L}_{\text{direct}} = \text{BCEWithLogits}(z_{\text{arb}}, y_{\text{gt}})$（在去标量纯 3 图设定下，直接拉满独立视觉判别边界与 AUROC，零标量耦合风险）；
+     - **同步做 100% 同构的 Residual-Aware 联合损失消融（去 `b_fixed / σ_fixed` + 掩码隔离非分歧难例）**：
+       $$\mathcal{L}_{\text{joint}} = \text{BCEWithLogits}(z_{\text{arb}}, y_{\text{gt}}) + \lambda \cdot m_{\text{dis}} \cdot \text{BCEWithLogits}\!\left(z_{\text{sum}} + \gamma \cdot z_{\text{arb}},\; y_{\text{gt}}\right)$$
+       其中 $m_{\text{dis}} \in \{0, 1\}$ 仅对真实分歧样本取 `1`（非分歧 Hard Cases 强制 `m_dis = 0` 只算 `Direct BCE`，避免用高 `|z_sum|` 非路由样本撑爆视觉梯度）；去掉会随训练漂移的冻结常数 `b_fixed / σ_fixed`，推理端直接采用同一公式 $z_{\text{final}} = z_{\text{sum}} + \gamma \cdot z_{\text{arb}}$（`Direct BCE` 天然将 `z_arb` 居中校准在无量纲区间），做到**训练与推理 100% 同构且零 transductive 后处理参数**，在 LOSO 跨源验证集上实测 `Direct-only` vs `Joint` 择优。
+   - **重构 4 — 全程直上 `832×832 × 3` + 1–2 档稳健视觉解冻（砍掉盲扫三档）**：
+     - 根据 `4B-Probe` 锁定最终底座后，先在 `832×832 × 3` 跑 2 分钟 **10-step 显存与梯度冒烟**（验证解冻 `Aligner + ViT 顶层 2 层 LoRA` 峰值显存 `<= 21.5 GiB` 及三组参数梯度量级）；
+     - 仅跑 **1–2 档稳健配方**（如主推档：`LLM LoRA r=16 + 全解冻 Aligner + ViT 顶层 2 层 LoRA r=8/16`，分组稳健学习率 `LR_LLM ≈ 2e-5~3e-5 / LR_Vis ≈ 5e-6~1e-5`，余弦退火保留 `10%` 最小 LR，`weight_decay=0.05–0.1`，梯度裁剪 `1.0`，`2–3 epochs`），不在缺乏验证支撑下盲扫高 LR `1e-4` 多档组合。
+   - **重构 5 — 真实纠错导向监控面板（替换虚荣指标）**：
+     - 彻底弃用 `token_acc` 与单看整体 `val_AUROC` / `Spearman < 0.88`；
+     - 每个 checkpoint 在**独立跨源验证集**上统一报告 5 项硬指标：① **`Aligned-WRONG` 条件 AUROC 与准确率（核心修错指标）**；② **`wrong→right` 救回数 vs `right→wrong` 误伤数及净翻转数**；③ **全流量 `W_ACC` 与 `AUROC` 相对 `Aligned` 净增**；④ **四格逐格 ACC 与 `follow_RGB`（`> 75%` 预警、`> 80%` 早停）**；⑤ **同步复查 `SID-500` 表现**。
 
 ---
 
 ### 4. `std` 归一化策略、反过度防御清单与 Gate 3 最终交付口径
-1. **`std` 归一化策略（不额外建外部校准集 `C`）**：直接采用无标签 `std` 尺度对齐（Classic-7 冻结常数或评测集无监督，零标签参与），砍掉独立外部校准集 `C` 与多套 NLL 温度拟合；附录用 `audit_dual_branch_quadrants.py --std-presets` 同步输出 `Raw / Classic-7 / Full-9` 敏感度对照证明标尺稳健；L0/L1/L2 的所有验证与选型均在 Classic-7 上完成，留从未触碰的 `20,640` 张 `NIST16 + SID-Set` 做一次性盲测。
-2. **主动剥离的过度防御项（执行时勿回潮）**：不额外构建外部校准集 `C`；不做全 9 集 SHA-256/pHash/局部特征几何匹配跨源连通组去重；不去扒死链遍地的 `PS-Battles`；不强制跑 1,000 次 Bootstrap CI；不设复杂灰区 `G` 路由或多套 NLL 温度；L1 不提前堆砌首 token 大小写兜底（实跑看日志按需微调）；视觉消融探针（去标量三图 / 去叠图二图 / 黑图留标量）留到模型定版后写论文消融表时再统一补跑。
-3. **Gate 3 全 9 集终局交付**：锁定单一上游权重、裁决模型与分辨率档位后一次性盲测 **全 9 集（25,588 张）**，主表同时透明汇报：① **Classic-7（4,148 张）**、② **全 9 集汇总（25,588 张）**、③ **严格未查看的 `NIST16 + SID-Set` 新增盲测集（20,640 张，扣除 `Sentinel-800`）**，全过程不对 9-bench 回炉调参。
+1. **`std` 归一化策略（不额外建外部校准集 `C`）**：直接采用无标签 `std` 尺度对齐（Classic-7 冻结常数或评测集无监督，零标签参与），砍掉独立外部校准集 `C` 与多套 NLL 温度拟合；附录用 `audit_dual_branch_quadrants.py --std-presets` 同步输出 `Raw / Classic-7 / Full-9` 敏感度对照证明标尺稳健；训练与验证全程严格隔离，留从未触碰的 `20,640` 张 `NIST16 + SID-Set` 做一次性盲测。
+2. **主动剥离的过度防御项（执行时勿回潮）**：不额外构建外部校准集 `C`；不做全 9 集 SHA-256/pHash/局部特征几何匹配跨源连通组去重；不去扒死链遍地的 `PS-Battles`；不强制跑 1,000 次 Bootstrap CI；不设复杂灰区 `G` 路由或多套 NLL 温度；**彻底删除 `512` 快筛双分辨率支线与三档高 LR 盲扫**；其余视图消融（去叠图二图 / 黑图留标量）留到模型定版后写论文消融表时补跑（去标量纯 3 图已前置为 `4B-Probe`）。
+3. **Gate 3 全 9 集终局交付（先上游 `3A-v2` 拉齐大盘，再 `832` 纯视觉 `L2-v2` 终局增效）**：
+   - 执行顺序锁定为：**① `4B-Probe`（10 分钟零训练双探针）与 `3A-v2`（上游高清局部扩散多域均衡重训，彻底解决 `SID-Set` 零点左偏）率先并行推进** -> **② 锁定通过双域验收的唯一上游权重（Classic-7 融合 `>=86%` 且 `SID-500` 默认 `0` 线 `>=84%`）** -> **③ 基于定版上游与重构后的纯视觉 `832` 大训练池完成 `4C-v2` 裁决器训练与跨源验证选型** -> **④ 完成原生全量 `NIST16 (1,440)` + `SID-Set (20,000)` 缓存并一次性盲测全 9 集（25,588 张）**；
+   - 主表同时透明汇报：① **Classic-7（4,148 张）**、② **全 9 集汇总（25,588 张）**、③ **严格未查看的 `NIST16 + SID-Set` 新增盲测集（20,640 张，扣除 `Sentinel-800`）**，全过程不对 9-bench 回炉调参。

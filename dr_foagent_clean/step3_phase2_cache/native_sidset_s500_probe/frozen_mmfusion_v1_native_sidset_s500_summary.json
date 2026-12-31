@@ -1,0 +1,37 @@
+{
+  "suite": "native_sidset_s500",
+  "tile_agg": "max",
+  "total_n": 500,
+  "total_tiled": 0,
+  "per_dataset": {
+    "sid_set": {
+      "n": 500,
+      "n_tp": 250,
+      "n_au": 250,
+      "TP": 139,
+      "FP": 59,
+      "TN": 191,
+      "FN": 111,
+      "ACC": 0.66,
+      "Class_F1": 0.6205,
+      "FPR": 0.236,
+      "FNR": 0.444,
+      "AUROC": 0.7554,
+      "ECE": 0.0888
+    }
+  },
+  "weighted": {
+    "datasets": [
+      "sid_set"
+    ],
+    "total_n": 500,
+    "W_ACC": 0.66,
+    "W_F1": 0.6205,
+    "Macro_ACC": 0.66,
+    "Macro_F1": 0.6205,
+    "Macro_FPR": 0.236,
+    "Macro_FNR": 0.444,
+    "Macro_AUROC": 0.7554,
+    "Macro_ECE": 0.0888
+  }
+}

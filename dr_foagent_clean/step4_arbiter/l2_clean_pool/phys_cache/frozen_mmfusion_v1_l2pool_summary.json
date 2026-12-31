@@ -1,0 +1,69 @@
+{
+  "suite": "l2pool",
+  "tile_agg": "max",
+  "total_n": 6034,
+  "total_tiled": 6,
+  "per_dataset": {
+    "lorenzo_splicing": {
+      "n": 2536,
+      "n_tp": 1268,
+      "n_au": 1268,
+      "TP": 905,
+      "FP": 409,
+      "TN": 859,
+      "FN": 363,
+      "ACC": 0.6956,
+      "Class_F1": 0.701,
+      "FPR": 0.3226,
+      "FNR": 0.2863,
+      "AUROC": 0.7478,
+      "ECE": 0.1073
+    },
+    "autosplice": {
+      "n": 1710,
+      "n_tp": 855,
+      "n_au": 855,
+      "TP": 692,
+      "FP": 244,
+      "TN": 611,
+      "FN": 163,
+      "ACC": 0.762,
+      "Class_F1": 0.7728,
+      "FPR": 0.2854,
+      "FNR": 0.1906,
+      "AUROC": 0.8463,
+      "ECE": 0.0993
+    },
+    "ultraedit_reg": {
+      "n": 1788,
+      "n_tp": 894,
+      "n_au": 894,
+      "TP": 185,
+      "FP": 196,
+      "TN": 698,
+      "FN": 709,
+      "ACC": 0.4938,
+      "Class_F1": 0.2902,
+      "FPR": 0.2192,
+      "FNR": 0.7931,
+      "AUROC": 0.4918,
+      "ECE": 0.1924
+    }
+  },
+  "weighted": {
+    "datasets": [
+      "lorenzo_splicing",
+      "autosplice",
+      "ultraedit_reg"
+    ],
+    "total_n": 6034,
+    "W_ACC": 0.6546,
+    "W_F1": 0.5996,
+    "Macro_ACC": 0.6505,
+    "Macro_F1": 0.588,
+    "Macro_FPR": 0.2757,
+    "Macro_FNR": 0.4233,
+    "Macro_AUROC": 0.6953,
+    "Macro_ECE": 0.133
+  }
+}

@@ -313,6 +313,15 @@ def main() -> None:
         help="Per-class cap for AIGC (au & tp each, strict 1:1) when --aigc-dir is enabled; <=0 uses all min(au, tp)",
     )
     ap.add_argument(
+        "--extra-domain",
+        action="append",
+        default=[],
+        help=(
+            "Repeatable extra localized domain in format 'name:root_dir:per_class' "
+            "(strict 1:1 internally; counted as modern AIGC/Diffusion domain)"
+        ),
+    )
+    ap.add_argument(
         "--out-dir",
         default=str(SFT_DATA_DIR),
         help="Output directory for JSONL & stats (use a fresh dir for Phase 2 multi-domain SFT to preserve Phase 1)",
@@ -377,6 +386,26 @@ def main() -> None:
         selected.extend(a_au_bal + a_tp_bal)
         aigc_n += 2 * n_a
 
+    # 5. Optional repeatable extra localized modern domains (each strict 1:1 internally)
+    extra_names: List[str] = []
+    for spec in args.extra_domain or []:
+        parts = spec.split(":")
+        assert len(parts) == 3, f"Invalid --extra-domain spec (expected name:root_dir:per_class): {spec}"
+        ex_name, ex_root_s, ex_cap_s = parts[0].strip(), parts[1].strip(), int(parts[2].strip())
+        ex_root = Path(ex_root_s)
+        ex_au_dir, ex_au_txt, ex_tp_dir, ex_tp_json = resolve_domain_subdirs(
+            ex_root,
+            (f"{ex_name}_au", "sdxl_au", "realvis_au", "tgif2_au", "aigc_au", "au", "authentic", "real"),
+            (f"{ex_name}_tp", "sdxl_tp", "realvis_tp", "tgif2_tp", "aigc_tp", "tp", "tampered", "fake"),
+        )
+        ex_au = load_domain_authentic(ex_au_dir, ex_au_txt, ex_name)
+        ex_tp = load_domain_tampered(ex_tp_dir, ex_tp_json, ex_name, args.min_box_side)
+        n_ex_max = min(len(ex_au), len(ex_tp))
+        n_ex = min(n_ex_max, ex_cap_s) if ex_cap_s > 0 else n_ex_max
+        selected.extend(rng.sample(ex_au, n_ex) + rng.sample(ex_tp, n_ex))
+        aigc_n += 2 * n_ex
+        extra_names.append(ex_name)
+
     modern_n = modern_ps_n + aigc_n
 
     # Hard guard: verify strict 1:1 balance inside EVERY domain before stratified split
@@ -401,8 +430,9 @@ def main() -> None:
         "min_box_side": args.min_box_side,
         "casia2_per_class": n_c2,
         "fr_enabled": bool(args.fr_dir),
-        "aigc_enabled": bool(args.aigc_dir),
-        "aigc_name": args.aigc_name if args.aigc_dir else None,
+        "aigc_enabled": bool(args.aigc_dir or extra_names),
+        "aigc_name": args.aigc_name if args.aigc_dir else (",".join(extra_names) if extra_names else None),
+        "extra_domains": extra_names,
         "old_domain_n": old_n,
         "modern_ps_n": modern_ps_n,
         "aigc_n": aigc_n,
