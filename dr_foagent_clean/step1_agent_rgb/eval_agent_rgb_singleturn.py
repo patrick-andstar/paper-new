@@ -192,14 +192,18 @@ def summarize_box_stats(items: List[Dict[str, Any]]) -> Dict[str, Any]:
     vllm_fakes = [x for x in items if x["vllm_pred_fake"]]
     boxed = [x for x in items if x["has_valid_box"]]
     boxed_pred_fake = [x for x in pred_fakes if x["has_valid_box"]]
-    boxed_vllm_fake = [x for x in vllm_fakes if x["has_valid_box"]]
+    boxed_vllm_fake = [x for x in vllm_fakes if x.get("vllm_has_valid_box", x["has_valid_box"])]
     fullframe_boxed = [x for x in boxed if x["is_fullframe_box"]]
+    ghost_cleared = [x for x in items if x.get("ghost_box_cleared")]
+    hf_fake_missing = [x for x in pred_fakes if not x["has_valid_box"]]
     return {
         "n_pred_fake": len(pred_fakes),
         "n_vllm_fake": len(vllm_fakes),
         "n_boxed": len(boxed),
         "valid_box_rate_on_pred_fake": round(len(boxed_pred_fake) / len(pred_fakes), 4) if pred_fakes else None,
         "valid_box_rate_on_vllm_fake": round(len(boxed_vllm_fake) / len(vllm_fakes), 4) if vllm_fakes else None,
+        "ghost_box_cleared_count": len(ghost_cleared),
+        "hf_fake_missing_box_count": len(hf_fake_missing),
         "fullframe_box_count": len(fullframe_boxed),
         "fullframe_box_rate_on_boxed": round(len(fullframe_boxed) / len(boxed), 4) if boxed else 0.0,
     }
@@ -230,11 +234,27 @@ def merge_and_summarize(
         hf_pred = bool(hr["z_rgb_exact"] > 0.0)
         agree = hf_pred == bool(vr["vllm_pred_fake"])
         agrees += int(agree)
-        has_valid_box = vr.get("has_valid_box")
-        box_area_frac = vr.get("box_area_frac")
-        if has_valid_box is None or box_area_frac is None:
-            has_valid_box, box_area_frac = compute_box_union_frac(vr["pred_boxes"])
-        is_fullframe_box = bool(has_valid_box and box_area_frac >= 0.95)
+        vllm_boxes = vr["pred_boxes"]
+        vllm_has_valid_box = vr.get("has_valid_box")
+        vllm_box_area_frac = vr.get("box_area_frac")
+        if vllm_has_valid_box is None or vllm_box_area_frac is None:
+            vllm_has_valid_box, vllm_box_area_frac = compute_box_union_frac(vllm_boxes)
+        vllm_has_valid_box = bool(vllm_has_valid_box)
+        vllm_box_area_frac = float(vllm_box_area_frac)
+
+        # Primary judge is HF exact z_rgb > 0: clear vLLM ghost boxes when HF predicts real
+        ghost_box_cleared = (not hf_pred) and vllm_has_valid_box
+        if hf_pred:
+            eff_boxes = vllm_boxes
+            eff_has_valid_box = vllm_has_valid_box
+            eff_box_area_frac = vllm_box_area_frac
+            eff_is_fullframe = bool(eff_has_valid_box and eff_box_area_frac >= 0.95)
+        else:
+            eff_boxes = []
+            eff_has_valid_box = False
+            eff_box_area_frac = 0.0
+            eff_is_fullframe = False
+
         merged.append(
             {
                 "idx": idx,
@@ -245,13 +265,17 @@ def merge_and_summarize(
                 "finish_reason": vr.get("finish_reason"),
                 "vllm_pred_fake": bool(vr["vllm_pred_fake"]),
                 "hf_pred_fake": hf_pred,
-                # Plan v2: primary classification is locked to training-aligned HF exact z_rgb > 0
+                # Primary classification is locked to training-aligned HF exact z_rgb > 0
                 "pred_fake": hf_pred,
                 "hf_vllm_agree": agree,
-                "pred_boxes": vr["pred_boxes"],
-                "has_valid_box": bool(has_valid_box),
-                "box_area_frac": round(float(box_area_frac), 4),
-                "is_fullframe_box": is_fullframe_box,
+                "vllm_pred_boxes": vllm_boxes,
+                "vllm_has_valid_box": vllm_has_valid_box,
+                "ghost_box_cleared": ghost_box_cleared,
+                "hf_fake_missing_box": bool(hf_pred and not eff_has_valid_box),
+                "pred_boxes": eff_boxes,
+                "has_valid_box": eff_has_valid_box,
+                "box_area_frac": round(eff_box_area_frac, 4),
+                "is_fullframe_box": eff_is_fullframe,
                 "format_valid": bool(vr["format_valid"]),
                 "tool_call_leak": bool(vr["tool_call_leak"]),
                 "z_rgb_exact": hr["z_rgb_exact"],
@@ -430,7 +454,10 @@ def main() -> None:
             f"finish_length={summary['vllm_finish_length_rate']*100:.2f}%, "
             f"hf_vllm_agree={summary['hf_vllm_agree_rate']*100:.2f}%, "
             f"top1_real_or_fake={summary['top1_is_real_or_fake_rate']*100:.2f}%, fallback=0.00%\n"
-            f"[{args.tag}/{sname} boxes] valid_box(hf_fake)={vbr_p}, valid_box(vllm_fake)={vbr_v}, "
+            f"[{args.tag}/{sname} boxes] valid_box(on_hf_pred_fake, N={bs['n_pred_fake']})={vbr_p}, "
+            f"valid_box(on_vllm_fake, N={bs['n_vllm_fake']})={vbr_v}, "
+            f"ghost_box_cleared={bs['ghost_box_cleared_count']}, "
+            f"hf_fake_missing_box={bs['hf_fake_missing_box_count']}, "
             f"fullframe_box(>=0.95)={bs['fullframe_box_count']}/{bs['n_boxed']} ({bs['fullframe_box_rate_on_boxed']*100:.2f}%)",
             flush=True,
         )

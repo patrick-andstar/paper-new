@@ -4,7 +4,7 @@ Phase 1 clean-branch reconstruction of **DR-FoAgent** (Dual-Resolution Forensic 
 
 ## Repository Layout
 
-- `implementation_plan.md`: Phase 1 clean-branch execution plan (Step 0 -> Step 1-Base -> Step 1-Probe -> Step 1A/1B/1C -> Step 2).
+- `implementation_plan.md`: Complete Phase 1 clean-branch execution record (Step 0 -> Step 2) and finalized Phase 2 plan (Step 3A/3B upstream P0-1 & 9-bench native caching + Step 4A/4B/4C vanilla 4B `Agent-Arbiter` & Gate 3 blind evaluation).
 - `笔记.md`: Practical engineering, fine-tuning, and paper experiment notes.
 - `dr_foagent_clean/`: Complete reproducible scripts, dataset manifests, training metadata/logs, per-sample evaluation outputs, summaries, and synergy audit reports synced from AutoDL (excluding large binary weights, images, and heatmaps).
   - `common/`: Unified evaluation metrics (`metrics_and_io.py`) and 0-fallback exact logit extraction (`extract_exact_z_rgb.py`, optimized with `sdpa` + `logits_to_keep=1`).
@@ -26,6 +26,11 @@ Phase 1 clean-branch reconstruction of **DR-FoAgent** (Dual-Resolution Forensic 
 | `lora_step100` | 81.70% | 75.33% | 25.10% | 0.8601 | 99.98% / 99.31% | 78.00% (**0.9324**) |
 | `lora_step168` (1 epoch final) | 82.11% | 75.90% | 21.96% | 0.8606 | 99.98% / 99.41% | 76.80% (**0.9344**) |
 
+> Notes on Table 1:
+> - `ValidBox` denominator is **HF-predicted fake samples (`n_pred_fake`)**, not total GT fakes; downstream fusion clears ghost boxes when `hf_pred_fake == False`.
+> - **Gate 1 Status (Conditional Pass)**: Single-branch `Classic-6 Macro FPR` (`18.14% / 25.10% / 21.96%`) exceeded the original `<= 15.0%` gate and dropped to `13.96%` after dual-branch fusion (`lora_step50` + frozen `MMFusion v1`).
+> - **Known P0-1 Blocker for Phase 2**: Pure traditional-PS SFT shifted `SID-Set` logits negative (`FNR` rose from `24.4%` to `41.2%–44.0%`, while `AUROC` improved from `0.9240` to `0.9318–0.9344`). All existing Phase 1 checkpoints (`step50/100/168`) are preserved read-only; Phase 2 will run a separate multi-domain balanced small-sample SFT (adding a small 1:1 zero-leakage public AIGC split) to realign the PS and AIGC zero-points before full 9-bench evaluation.
+
 ### 2. Step 2 Dual-Branch Zero-Training Fusion & Oracle (`Agent-RGB` + Frozen `MMFusion v1`)
 
 | Pair & Zero-Label Rule | Classic-7 W_ACC | Non-CASIA1 W_ACC | Classic-6 Macro FPR | Classic-6 Macro AUROC | Trad-6 W_ACC | CocoGlide ACC | vs Paper 85.05% |
@@ -37,6 +42,18 @@ Phase 1 clean-branch reconstruction of **DR-FoAgent** (Dual-Resolution Forensic 
 | **`Step 2 (lora_step50)` Post-hoc Oracle** | **93.39%** | **91.39%** | - | - | **94.62%** | **89.65%** | **+8.34%** |
 | **`Step 2 (lora_step168)` Post-hoc Oracle** | **93.73%** | **91.85%** | - | - | **94.78%** | **90.53%** | **+8.68%** |
 
-## Key Finding for Next Stage (`Agent-Arbiter`)
+> Notes on Table 2:
+> - Equal-weight `Aligned Score Avg (0.5/0.5)`, `Aligned Max-Confidence`, `Aligned Prob Sum (0.5/0.5)`, and `Aligned Logit Sum (0.5/0.5)` have mathematically identical binary decisions (`sigma(-x) = 1 - sigma(x)`); paper ablation keeps only `Raw Score Avg` and `Aligned Score Avg` as non-redundant representatives.
+> - Phase 1 `Aligned` numbers use label-free unsupervised `std` over Classic-7 (`Raw 85.17%` has no scaling dependency); Phase 2 reports sensitivity across `Raw / Classic-7 / Full-9` `std` presets without introducing an extra external calibration split `C`.
 
-After single-turn calibration (`lora_step50`), on flat-heatmap conflict samples (`m_max < 0.25` or `in_box - out_box <= 0.00`), `Trad-6 Q2-FP` (authentic images falsely flagged by RGB) and `CocoGlide Q3-FN` (Diffusion forgeries missed by frozen physical branch) are an exact **~50/50 coin flip** (`Phys win rate = 48.54% ~ 51.65%`). This provides direct empirical motivation for a multimodal VLM **`Agent-Arbiter`** that inspects the image, RGB crop, and physical heatmap to capture the `+7.5%` headroom toward the `93.4% ~ 93.7%` Oracle.
+## Key Finding & Phase 2 Architecture Direction (`Agent-Arbiter`)
+
+Post-audit sample-level breakdown of Step 2 (`lora_step50`, 1,015 disagreements) corrects the initial flat-heatmap narrative:
+- Truly flat-heatmap conflicts (`m_max < 0.25`) account for only **91 samples (9.0%)**, of which **82.4% (75/91)** are internal `CocoGlide` real-vs-fake conflicts (`Trad-6 Q2-FP` has only 9 samples, all already solved by `Aligned 0.5/0.5`).
+- Instead, **78.8% (800/1,015)** of all disagreements exhibit strong local physical peaks (`m_max >= 0.75`), and **80.2% (251/313)** of the remaining headroom toward the `93.39%` Oracle (`+7.55%`) lies in four high-peak / low-box-contrast conflict regimes: `Trad6_Q2_FP (81)`, `CocoGlide_Q2_FP (62)`, `Trad6_Q2_FN (61)`, and `CocoGlide_Q3_FN (47)`.
+- **Phase 2 `Agent-Arbiter` Finalized Baseline (Neon + Astra merged, zero over-defense)**:
+  - **Base & Routing**: Strictly vanilla **`Qwen3-VL-4B-Instruct`** (no upstream adapters, no 8B, no GRPO arbiter ablation), routed cleanly on all true dual-branch disagreements `D (r != p)` (~24.5% on Classic-7; consistent `Q1/Q4` bypass directly, no complex gray-zone routing).
+  - **3-View Protocol (Dual-Tier: `832×832 × 3` primary / `512×512 × 3` fallback)**: Uniform letterboxed global view `G`, native-res bidirectional ROI crop `L` (RGB max valid box ×1.5 or native physical-heatmap top-1 connected-energy peak ×1.75 for boxless Q2-FN with `delta=NA`), and thresholded-alpha physical overlay `H` rendered directly from native-downsampled `832×832` lossless PNG heatmaps (zero upsampling blur, cyan clamped `crop_xyxy` box on `H` only). Test `832×832 × 3` (`2,028` visual tokens, base-aligned) first on L1 and 10-step L2 VRAM smoke; fall back to `512×512 × 3` (`768` visual tokens) if 24GB VRAM or speed/gain is unfavorable.
+  - **Zero-Fallback Scoring & Residual Fusion**: Desensitized prompt (strictly banning `file_ext / resolution / dataset_name`) + HF 1-step prefill (`logits_to_keep=1`) exact `z_arb`; simultaneously evaluate **Residual Logit Arbitration** (`z_aligned + gamma * z_arb_norm` with `z_aligned = z_rgb/std_rgb + z_phys/std_phys`, primary) and **Hard Override** (ablation).
+  - **3-Stage Gate (No Blind SFT)**: `L0` scalar-only meta-classifier (Classic-7 5-fold/LODO LR + shallow GBDT) -> `L1` Zero-Shot vanilla 4B 3-view (lock zero-shot directly if beating `Aligned` & `L0` by `>= +1.0%` without FPR regression) -> conditional `L2` lightweight LoRA SFT (`bs=1, grad_accum=16, lr=1e-5, 1 epoch`) using 100% real 2×2 winner-balanced disagreements from HF-accessible clean sources (strictly excluding `MMFusion`'s 5 training sets: `CASIA2 / IMD2020 / FantasticReality / TampCOCO / compRAISE`, 9-bench test sets, and P0-1 sources).
+  - **Gate 3 Delivery**: Use label-free `std` scaling (with `Raw / Classic-7 / Full-9` appendix sensitivity table, no separate external calibration split `C`) and run one-shot blind evaluation on all 25,588 images (reporting Classic-7, Full 9-bench, and strictly unseen 20,640-image `NIST16 + SID-Set` subset).

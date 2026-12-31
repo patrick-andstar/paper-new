@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Build per-domain 1:1 single-turn SFT dataset (CASIA v2 + IMD2020 + optional FR switch).
+"""Build strict per-domain 1:1 single-turn SFT dataset (CASIA v2 + IMD2020 + optional FR / AIGC switches).
 
 Follows official ForgeryVCR experts/build_qa_dataset.py ms-swift native <bbox> + objects protocol.
+Enforces strict 1:1 real/fake balance INSIDE every individual domain (no cross-domain balancing).
 No SHA-256 dedup, no fragile source-group regex splitting.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import random
@@ -47,7 +49,8 @@ def ensure_832_and_scale_boxes(
             final_path = str(img_path)
             sx, sy = 1.0, 1.0
         else:
-            out_p = RESIZED_DIR / domain / ("tp" if gt_fake else "au") / f"{img_path.stem}.png"
+            path_hash = hashlib.md5(str(img_path.resolve()).encode("utf-8")).hexdigest()[:8]
+            out_p = RESIZED_DIR / domain / ("tp" if gt_fake else "au") / f"{img_path.stem}_{path_hash}.png"
             if not out_p.is_file():
                 out_p.parent.mkdir(parents=True, exist_ok=True)
                 im.convert("RGB").resize((832, 832), Image.Resampling.LANCZOS).save(out_p, format="PNG")
@@ -108,6 +111,7 @@ def load_domain_tampered(
     out: List[Dict[str, Any]] = []
     bad_empty = 0
     filtered_tiny = 0
+    fullframe_cnt = 0
 
     for r in recs:
         fp = Path(r["forged_path"])
@@ -124,13 +128,24 @@ def load_domain_tampered(
             if max_side < min_box_side:
                 filtered_tiny += 1
                 continue
+        max_box_area_frac = max(((b[2] - b[0]) * (b[3] - b[1])) / (832.0 * 832.0) for b in boxes)
+        if max_box_area_frac >= 0.95:
+            fullframe_cnt += 1
         out.append({"domain": domain, "gt_fake": True, "img_path": final_p, "bboxes": boxes, "orig_w": w, "orig_h": h})
 
+    ff_rate = fullframe_cnt / max(1, len(out))
     print(
         f"[load {domain}_tp] raw={len(recs)}, kept={len(out)}, bad_empty={bad_empty}, "
-        f"filtered_tiny(max(w,h)<{min_box_side})={filtered_tiny}",
+        f"filtered_tiny(max(w,h)<{min_box_side})={filtered_tiny}, "
+        f"fullframe_box(>=0.95)={fullframe_cnt}/{len(out)} ({ff_rate*100:.2f}%)",
         flush=True,
     )
+    if len(out) > 0 and ff_rate > 0.20:
+        print(
+            f"[WARN {domain}_tp] High full-frame box ratio ({ff_rate*100:.1f}%): ensure this domain is "
+            f"localized editing/inpainting (NOT full-image synthesis with dummy full-frame boxes).",
+            flush=True,
+        )
     return out
 
 
@@ -181,6 +196,28 @@ def stratified_split(
     return train_list, val_list
 
 
+def resolve_domain_subdirs(root: Path, au_candidates: Tuple[str, ...], tp_candidates: Tuple[str, ...]) -> Tuple[Path, str, Path, str]:
+    au_dir = None
+    for cand in au_candidates:
+        if (root / cand).is_dir():
+            au_dir = root / cand
+            break
+    assert au_dir is not None, f"Could not find authentic subdir under {root} (tried {au_candidates})"
+    txt_files = sorted(au_dir.glob("*.txt"))
+    au_txt = txt_files[0].name if txt_files else "__none__.txt"
+
+    tp_dir = None
+    for cand in tp_candidates:
+        if (root / cand).is_dir():
+            tp_dir = root / cand
+            break
+    assert tp_dir is not None, f"Could not find tampered subdir under {root} (tried {tp_candidates})"
+    json_files = sorted(tp_dir.glob("*.json"))
+    assert json_files, f"No bbox JSON found under {tp_dir}"
+    tp_json = json_files[0].name
+    return au_dir, au_txt, tp_dir, tp_json
+
+
 def verify_template_and_vis(train_recs: List[Dict[str, Any]], vis_dir: Path, n_check: int = 30) -> None:
     sys.path.insert(0, "/root/autodl-tmp/ForgeryVCR/eval")
     from evaluate import parse_model_response_strict
@@ -209,12 +246,18 @@ def verify_template_and_vis(train_recs: List[Dict[str, Any]], vis_dir: Path, n_c
         pred_fake, parsed_boxes = parse_model_response_strict(dec)
         assert pred_fake == rec["gt_fake"], f"Roundtrip label mismatch: {dec}"
         if rec["gt_fake"]:
-            expected_n = len(rec["objects"]["bbox"])
+            gt_boxes = rec["objects"]["bbox"]
+            expected_n = len(gt_boxes)
             assert len(parsed_boxes) == expected_n, f"Box count mismatch: {len(parsed_boxes)} != {expected_n} ({dec})"
+            # Numeric coordinate roundtrip assertion (allow <= 2px rounding from [0,1000] <-> 832 quantization)
+            for gb, pb in zip(gt_boxes, parsed_boxes):
+                pb832 = [int(round(c * 832.0 / 1000.0)) for c in pb]
+                max_err = max(abs(a - b) for a, b in zip(gb, pb832))
+                assert max_err <= 2, f"Bbox coord roundtrip drift > 2px: gt={gb}, backproj={pb832}, raw1000={pb}"
             if vis_saved < 10:
                 im = Image.open(rec["images"][0]).convert("RGB")
                 draw = ImageDraw.Draw(im)
-                for b in rec["objects"]["bbox"]:
+                for b in gt_boxes:
                     draw.rectangle(b, outline=(255, 0, 0), width=3)
                 for b in parsed_boxes:
                     # Overlay qwen1000 back-projected to 832 in green to confirm exact overlap
@@ -241,11 +284,43 @@ def main() -> None:
         default=1000,
         help="Cap CASIA2 per-class samples (au & tp each) to control old-domain ratio; <=0 uses all CASIA2 tp",
     )
-    ap.add_argument("--fr-dir", default="", help="Optional FantasticReality dir to balance full 2,010 IMD2020 fakes")
-    ap.add_argument("--fr-tp-cap", type=int, default=2000, help="Max FR tampered samples when --fr-dir is enabled")
+    ap.add_argument("--fr-dir", default="", help="Optional FantasticReality dir (enforces strict FR 1:1 internally)")
+    ap.add_argument(
+        "--fr-per-class",
+        type=int,
+        default=1000,
+        help="Per-class cap for FR (au & tp each, strict 1:1) when --fr-dir is enabled; <=0 uses all min(au, tp)",
+    )
+    ap.add_argument(
+        "--fr-tp-cap",
+        type=int,
+        default=-1,
+        help="Deprecated alias for --fr-per-class (kept for CLI backward compatibility)",
+    )
+    ap.add_argument(
+        "--aigc-dir",
+        default="",
+        help=(
+            "Optional zero-leakage localized Diffusion editing/inpainting dataset dir "
+            "(au/tp subdirs with per-image bbox JSON, strict 1:1 internally; NOT full-image synthesis)"
+        ),
+    )
+    ap.add_argument("--aigc-name", default="aigc", help="Domain label for --aigc-dir samples")
+    ap.add_argument(
+        "--aigc-per-class",
+        type=int,
+        default=600,
+        help="Per-class cap for AIGC (au & tp each, strict 1:1) when --aigc-dir is enabled; <=0 uses all min(au, tp)",
+    )
+    ap.add_argument(
+        "--out-dir",
+        default=str(SFT_DATA_DIR),
+        help="Output directory for JSONL & stats (use a fresh dir for Phase 2 multi-domain SFT to preserve Phase 1)",
+    )
     ap.add_argument("--verify-only", action="store_true")
     args = ap.parse_args()
 
+    out_dir = Path(args.out_dir)
     rng = random.Random(args.seed)
 
     # 1. Load CASIA v2 (strict 1:1 with old-domain cap)
@@ -256,38 +331,55 @@ def main() -> None:
     c2_au_bal = rng.sample(c2_au, n_c2)
     c2_tp_bal = rng.sample(c2_tp, n_c2)
 
-    # 2. Load IMD2020
+    # 2. Load IMD2020 (ALWAYS strict 1:1 internally; never cross-filled by another domain)
     imd_au = load_domain_authentic(IMD20_ROOT / "imd20_au", "imd20_au.txt", "imd2020")
     imd_tp = load_domain_tampered(IMD20_ROOT / "imd20_tp", "imd20_tp.json", "imd2020", args.min_box_side)
+    n_imd = min(len(imd_au), len(imd_tp))
+    imd_au_bal = rng.sample(imd_au, n_imd)
+    imd_tp_bal = rng.sample(imd_tp, n_imd)
 
     selected: List[Dict[str, Any]] = []
-    if not args.fr_dir:
-        # Lightweight alignment mode: domain-wise 1:1 with controlled old:modern ratio
-        n_imd = min(len(imd_au), len(imd_tp))
-        imd_tp_bal = rng.sample(imd_tp, n_imd)
-        imd_au_bal = rng.sample(imd_au, n_imd)
-        selected.extend(c2_au_bal + c2_tp_bal + imd_au_bal + imd_tp_bal)
-        old_n = 2 * n_c2
-        modern_n = 2 * n_imd
-    else:
-        # Modern-domain joint 1:1 with FantasticReality (unlocks all IMD2020 fakes)
+    selected.extend(c2_au_bal + c2_tp_bal + imd_au_bal + imd_tp_bal)
+    old_n = 2 * n_c2
+    modern_ps_n = 2 * n_imd
+    aigc_n = 0
+
+    # 3. Optional FantasticReality (strict 1:1 internally)
+    if args.fr_dir:
         fr_root = Path(args.fr_dir)
-        fr_au = load_domain_authentic(fr_root / "fr_au", "fr_au.txt", "fantastic_reality")
-        fr_tp = load_domain_tampered(fr_root / "fr_tp", "fr_tp.json", "fantastic_reality", args.min_box_side)
-        n_fr_tp = min(args.fr_tp_cap, len(fr_tp))
-        fr_tp_bal = rng.sample(fr_tp, n_fr_tp)
-        fr_au_need = (len(imd_tp) + n_fr_tp) - len(imd_au)
-        assert len(fr_au) >= fr_au_need, f"FR au ({len(fr_au)}) < needed ({fr_au_need})"
-        fr_au_bal = rng.sample(fr_au, fr_au_need)
-        selected.extend(c2_au_bal + c2_tp_bal + imd_au + imd_tp + fr_au_bal + fr_tp_bal)
-        old_n = 2 * n_c2
-        modern_n = len(imd_au) + len(imd_tp) + len(fr_au_bal) + len(fr_tp_bal)
+        fr_au_dir, fr_au_txt, fr_tp_dir, fr_tp_json = resolve_domain_subdirs(
+            fr_root, ("fr_au", "au", "authentic"), ("fr_tp", "tp", "tampered")
+        )
+        fr_au = load_domain_authentic(fr_au_dir, fr_au_txt, "fantastic_reality")
+        fr_tp = load_domain_tampered(fr_tp_dir, fr_tp_json, "fantastic_reality", args.min_box_side)
+        fr_cap = args.fr_tp_cap if args.fr_tp_cap >= 0 else args.fr_per_class
+        n_fr_max = min(len(fr_au), len(fr_tp))
+        n_fr = min(n_fr_max, fr_cap) if fr_cap > 0 else n_fr_max
+        fr_au_bal = rng.sample(fr_au, n_fr)
+        fr_tp_bal = rng.sample(fr_tp, n_fr)
+        selected.extend(fr_au_bal + fr_tp_bal)
+        modern_ps_n += 2 * n_fr
 
-    train_raw, val_raw = stratified_split(selected, args.val_ratio, args.seed)
-    train_swift = [to_swift_record(x) for x in train_raw]
-    val_swift = [to_swift_record(x) for x in val_raw]
+    # 4. Optional zero-leakage modern AIGC/Diffusion domain (strict 1:1 internally)
+    if args.aigc_dir:
+        aigc_root = Path(args.aigc_dir)
+        a_au_dir, a_au_txt, a_tp_dir, a_tp_json = resolve_domain_subdirs(
+            aigc_root,
+            (f"{args.aigc_name}_au", "aigc_au", "au", "authentic", "real"),
+            (f"{args.aigc_name}_tp", "aigc_tp", "tp", "tampered", "fake"),
+        )
+        a_au = load_domain_authentic(a_au_dir, a_au_txt, args.aigc_name)
+        a_tp = load_domain_tampered(a_tp_dir, a_tp_json, args.aigc_name, args.min_box_side)
+        n_a_max = min(len(a_au), len(a_tp))
+        n_a = min(n_a_max, args.aigc_per_class) if args.aigc_per_class > 0 else n_a_max
+        a_au_bal = rng.sample(a_au, n_a)
+        a_tp_bal = rng.sample(a_tp, n_a)
+        selected.extend(a_au_bal + a_tp_bal)
+        aigc_n += 2 * n_a
 
-    # Distribution summary
+    modern_n = modern_ps_n + aigc_n
+
+    # Hard guard: verify strict 1:1 balance inside EVERY domain before stratified split
     def _counts(lst: List[Dict[str, Any]]) -> Dict[str, Dict[str, int]]:
         d: Dict[str, Dict[str, int]] = {}
         for x in lst:
@@ -296,15 +388,28 @@ def main() -> None:
             d[k]["tp" if x["gt_fake"] else "au"] += 1
         return d
 
+    pre_split_counts = _counts(selected)
+    for dom, c in pre_split_counts.items():
+        assert c["au"] == c["tp"], f"Per-domain 1:1 balance violated for '{dom}': {c}"
+
+    train_raw, val_raw = stratified_split(selected, args.val_ratio, args.seed)
+    train_swift = [to_swift_record(x) for x in train_raw]
+    val_swift = [to_swift_record(x) for x in val_raw]
+
     stats = {
         "seed": args.seed,
         "min_box_side": args.min_box_side,
         "casia2_per_class": n_c2,
         "fr_enabled": bool(args.fr_dir),
+        "aigc_enabled": bool(args.aigc_dir),
+        "aigc_name": args.aigc_name if args.aigc_dir else None,
         "old_domain_n": old_n,
+        "modern_ps_n": modern_ps_n,
+        "aigc_n": aigc_n,
         "modern_domain_n": modern_n,
         "old_to_modern_ratio": round(old_n / max(1, modern_n), 3),
         "total_selected": len(selected),
+        "pre_split_breakdown": pre_split_counts,
         "train_n": len(train_swift),
         "val_n": len(val_swift),
         "train_breakdown": _counts(train_swift),
@@ -313,14 +418,14 @@ def main() -> None:
     print("\n=== SFT Dataset Summary ===")
     print(json.dumps(stats, indent=2))
 
-    # Verify ms-swift template encoding & bbox roundtrip
-    verify_template_and_vis(train_swift, SFT_DATA_DIR / "bbox_sanity_vis", n_check=30)
+    # Verify ms-swift template encoding & bbox roundtrip (incl. numeric coords)
+    verify_template_and_vis(train_swift, out_dir / "bbox_sanity_vis", n_check=30)
 
     if args.verify_only:
         print("[VERIFY-ONLY] Skipped writing JSONL.")
         return
 
-    SFT_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
     # Strip helper keys before saving ms-swift JSONL
     def _write_jsonl(path: Path, recs: List[Dict[str, Any]]) -> None:
         with path.open("w", encoding="utf-8") as f:
@@ -328,10 +433,10 @@ def main() -> None:
                 clean = {k: v for k, v in r.items() if k in ("messages", "images", "objects")}
                 f.write(json.dumps(clean, ensure_ascii=False) + "\n")
 
-    _write_jsonl(SFT_DATA_DIR / "train_sft.jsonl", train_swift)
-    _write_jsonl(SFT_DATA_DIR / "val_sft.jsonl", val_swift)
-    (SFT_DATA_DIR / "sft_build_stats.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
-    print(f"[DONE] Wrote train_sft.jsonl ({len(train_swift)}) and val_sft.jsonl ({len(val_swift)}) -> {SFT_DATA_DIR}")
+    _write_jsonl(out_dir / "train_sft.jsonl", train_swift)
+    _write_jsonl(out_dir / "val_sft.jsonl", val_swift)
+    (out_dir / "sft_build_stats.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
+    print(f"[DONE] Wrote train_sft.jsonl ({len(train_swift)}) and val_sft.jsonl ({len(val_swift)}) -> {out_dir}")
 
 
 if __name__ == "__main__":
