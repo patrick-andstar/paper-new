@@ -1,0 +1,938 @@
+{
+  "2": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        0,
+        207,
+        200,
+        281
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,207),(200,281)<|box_end|></answer>"
+  },
+  "5": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        101,
+        242,
+        698,
+        844
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(101,242),(698,844)<|box_end|></answer>"
+  },
+  "30": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        346,
+        638,
+        562,
+        883
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(346,638),(562,883)<|box_end|></answer>"
+  },
+  "43": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "53": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        630,
+        912
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(630,912)<|box_end|></answer>"
+  },
+  "84": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        484,
+        156,
+        906,
+        762
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(484,156),(906,762)<|box_end|></answer>"
+  },
+  "104": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        513,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(513,1000)<|box_end|></answer>"
+  },
+  "120": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        851,
+        681
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(851,681)<|box_end|></answer>"
+  },
+  "133": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        362,
+        430,
+        662,
+        594
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(362,430),(662,594)<|box_end|></answer>"
+  },
+  "135": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        210,
+        412,
+        724,
+        743
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(210,412),(724,743)<|box_end|></answer>"
+  },
+  "171": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        125,
+        39,
+        899,
+        976
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(125,39),(899,976)<|box_end|></answer>"
+  },
+  "200": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        132,
+        562,
+        844,
+        784
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(132,562),(844,784)<|box_end|></answer>"
+  },
+  "204": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        103,
+        500,
+        453,
+        678
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(103,500),(453,678)<|box_end|></answer>"
+  },
+  "224": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        279,
+        438,
+        344,
+        500
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(279,438),(344,500)<|box_end|></answer>"
+  },
+  "261": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        976,
+        984
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(976,984)<|box_end|></answer>"
+  },
+  "270": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        309,
+        20,
+        681,
+        406
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(309,20),(681,406)<|box_end|></answer>"
+  },
+  "278": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        143,
+        34,
+        956,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(143,34),(956,1000)<|box_end|></answer>"
+  },
+  "297": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        248,
+        281,
+        419,
+        562
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(248,281),(419,562)<|box_end|></answer>"
+  },
+  "327": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        884
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,884)<|box_end|></answer>"
+  },
+  "333": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        380,
+        5,
+        607,
+        464
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(380,5),(607,464)<|box_end|></answer>"
+  },
+  "397": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        388,
+        0,
+        601,
+        300
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(388,0),(601,300)<|box_end|></answer>"
+  },
+  "405": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        195,
+        0,
+        794,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(195,0),(794,1000)<|box_end|></answer>"
+  },
+  "411": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        174,
+        125,
+        531,
+        362
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(174,125),(531,362)<|box_end|></answer>"
+  },
+  "422": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        344,
+        262,
+        651,
+        643
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(344,262),(651,643)<|box_end|></answer>"
+  },
+  "427": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        540,
+        156,
+        756,
+        672
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(540,156),(756,672)<|box_end|></answer>"
+  },
+  "456": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        210,
+        133,
+        656,
+        681
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(210,133),(656,681)<|box_end|></answer>"
+  },
+  "472": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        234,
+        141,
+        585,
+        710
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(234,141),(585,710)<|box_end|></answer>"
+  },
+  "493": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        428,
+        698,
+        588,
+        820
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(428,698),(588,820)<|box_end|></answer>"
+  },
+  "560": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        109,
+        688,
+        208,
+        832
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(109,688),(208,832)<|box_end|></answer>"
+  },
+  "582": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        103,
+        109,
+        863,
+        684
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(103,109),(863,684)<|box_end|></answer>"
+  },
+  "590": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        138,
+        184,
+        312,
+        476
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(138,184),(312,476)<|box_end|></answer>"
+  },
+  "594": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        565,
+        719,
+        625,
+        822
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(565,719),(625,822)<|box_end|></answer>"
+  },
+  "600": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        309,
+        50,
+        673,
+        351
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(309,50),(673,351)<|box_end|></answer>"
+  },
+  "602": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        440,
+        62,
+        590,
+        387
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(440,62),(590,387)<|box_end|></answer>"
+  },
+  "649": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        0,
+        508,
+        648,
+        906
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,508),(648,906)<|box_end|></answer>"
+  },
+  "662": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        42,
+        388,
+        442,
+        586
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(42,388),(442,586)<|box_end|></answer>"
+  },
+  "676": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        130,
+        726,
+        484,
+        840
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(130,726),(484,840)<|box_end|></answer>"
+  },
+  "682": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        184,
+        594,
+        669,
+        930
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(184,594),(669,930)<|box_end|></answer>"
+  },
+  "696": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "714": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        0,
+        357,
+        990,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,357),(990,1000)<|box_end|></answer>"
+  },
+  "716": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        572,
+        754,
+        617,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(572,754),(617,1000)<|box_end|></answer>"
+  },
+  "728": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        367,
+        100,
+        875,
+        884
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(367,100),(875,884)<|box_end|></answer>"
+  },
+  "744": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        750,
+        430,
+        976,
+        703
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(750,430),(976,703)<|box_end|></answer>"
+  },
+  "745": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        281,
+        428,
+        682,
+        724
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(281,428),(682,724)<|box_end|></answer>"
+  },
+  "747": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        151,
+        52,
+        883,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(151,52),(883,1000)<|box_end|></answer>"
+  },
+  "769": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        0,
+        464,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,464),(1000,1000)<|box_end|></answer>"
+  },
+  "772": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        820,
+        0,
+        1000,
+        875
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(820,0),(1000,875)<|box_end|></answer>"
+  },
+  "776": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        184,
+        375,
+        583,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(184,375),(583,1000)<|box_end|></answer>"
+  },
+  "816": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        412,
+        540,
+        648,
+        786
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(412,540),(648,786)<|box_end|></answer>"
+  },
+  "830": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        19,
+        675,
+        143,
+        784
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(19,675),(143,784)<|box_end|></answer>"
+  },
+  "843": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        270,
+        242,
+        643,
+        856
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(270,242),(643,856)<|box_end|></answer>"
+  },
+  "932": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "938": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        101,
+        0,
+        778,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(101,0),(778,1000)<|box_end|></answer>"
+  },
+  "946": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        844,
+        844,
+        906,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(844,844),(906,1000)<|box_end|></answer>"
+  },
+  "972": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        362,
+        40,
+        658,
+        195
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(362,40),(658,195)<|box_end|></answer>"
+  },
+  "1009": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        0,
+        190,
+        1000,
+        953
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,190),(1000,953)<|box_end|></answer>"
+  },
+  "1174": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        298,
+        540,
+        399,
+        762
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(298,540),(399,762)<|box_end|></answer>"
+  },
+  "1200": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "1290": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "1352": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        353,
+        496,
+        453,
+        562
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(353,496),(453,562)<|box_end|></answer>"
+  },
+  "1385": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        34,
+        934,
+        109,
+        988
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(34,934),(109,988)<|box_end|></answer>"
+  },
+  "1387": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        585,
+        438,
+        802,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(585,438),(802,1000)<|box_end|></answer>"
+  },
+  "1417": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        0,
+        47,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,47),(1000,1000)<|box_end|></answer>"
+  },
+  "1469": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        219,
+        254,
+        500,
+        442
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(219,254),(500,442)<|box_end|></answer>"
+  },
+  "1489": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        0,
+        210,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,210),(1000,1000)<|box_end|></answer>"
+  },
+  "1503": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        149,
+        688,
+        516,
+        828
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(149,688),(516,828)<|box_end|></answer>"
+  },
+  "1518": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        109,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(109,0),(1000,1000)<|box_end|></answer>"
+  },
+  "1540": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        382,
+        246,
+        694,
+        290
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(382,246),(694,290)<|box_end|></answer>"
+  },
+  "1560": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        769,
+        132,
+        1000,
+        583
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(769,132),(1000,583)<|box_end|></answer>"
+  },
+  "1592": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        262,
+        62,
+        809,
+        364
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(262,62),(809,364)<|box_end|></answer>"
+  },
+  "1596": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        0,
+        56,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,56),(1000,1000)<|box_end|></answer>"
+  },
+  "1688": {
+    "dataset": "autosplice",
+    "pred_boxes": [
+      [
+        430,
+        585,
+        648,
+        794
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(430,585),(648,794)<|box_end|></answer>"
+  }
+}

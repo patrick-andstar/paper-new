@@ -44,7 +44,7 @@ def main() -> None:
     ap.add_argument("--std-rgb", type=float, required=True, help="Frozen Classic-7 std_rgb of locked upstream")
     ap.add_argument("--std-phys", type=float, required=True, help="Frozen Classic-7 std_phys of MMFusion v1")
     ap.add_argument("--loso-dataset", default="autosplice")
-    ap.add_argument("--hard-cases-per-class", type=int, default=750, help="Hard non-disagreement samples per class (real & fake)")
+    ap.add_argument("--hard-cases-per-class", type=int, default=0, help="Must stay 0 per [P0-3] (Q4 forbidden to prevent View-3 heatmap inversion)")
     ap.add_argument("--hard-case-weight", type=float, default=0.75, help="Sample weight for non-disagreement hard cases")
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--seed", type=int, default=42)
@@ -164,23 +164,35 @@ def main() -> None:
         }
         if is_dis:
             train_dis.append(rec)
-        else:
-            # Difficulty priority for hard cases: Q4 (both wrong) first, then lowest |z_sum| boundary Q1
-            rec["_hard_key"] = (0 if quad.startswith("Q4") else 1, abs(z_sum))
+        # [P0-3]: Q4 non-disagreements are strictly excluded to prevent 180-deg View-3 heatmap semantic inversion.
+        elif quad == "Q1" and args.hard_cases_per_class > 0:
+            rec["_hard_key"] = (1, abs(z_sum))
             if gt:
                 train_hard_tp.append(rec)
             else:
                 train_hard_au.append(rec)
 
-    # 1. Assign exact 4-quadrant balanced sample_weights on ALL true disagreements (no truncation loss!)
+    # 1. Assign exact 4-quadrant balanced sample_weights on ALL true disagreements ([P0-3] exact 1:1:1:1 total weight!)
     q_counts = Counter(r["quad"] for r in train_dis)
     total_dis = len(train_dis)
-    for r in train_dis:
-        # Equal total weight (total_dis / 4) across Q2_FP, Q2_FN, Q3_FP, Q3_FN
-        w = (total_dis / 4.0) / max(1, q_counts[r["quad"]])
-        r["sample_weight"] = round(min(2.5, max(0.4, w)), 4)
+    active_quads = [q for q in ("Q2_FP", "Q2_FN", "Q3_FP", "Q3_FN") if q_counts[q] > 0]
+    assert len(active_quads) == 4, f"Missing disagreement quadrant(s): {dict(q_counts)}"
+    target_per_quad = total_dis / 4.0
 
-    # 2. Select balanced Hard Cases (Q4 errors + tightest low-margin Q1 boundary cases, 1:1 Real:Fake)
+    # Clip per-sample weight for numerical stability, then re-normalize EACH quadrant's sum to EXACT target_per_quad!
+    raw_w_by_quad = {q: min(3.0, max(0.35, target_per_quad / q_counts[q])) for q in active_quads}
+    sum_by_quad = {q: raw_w_by_quad[q] * q_counts[q] for q in active_quads}
+    renorm_w_by_quad = {q: raw_w_by_quad[q] * (target_per_quad / sum_by_quad[q]) for q in active_quads}
+    for r in train_dis:
+        r["sample_weight"] = round(renorm_w_by_quad[r["quad"]], 6)
+
+    eff_quad_w_sums = {q: round(sum(r["sample_weight"] for r in train_dis if r["quad"] == q), 3) for q in active_quads}
+    eff_rf_w = {
+        "real": round(sum(r["sample_weight"] for r in train_dis if not r["gt_fake"]), 3),
+        "fake": round(sum(r["sample_weight"] for r in train_dis if r["gt_fake"]), 3),
+    }
+
+    # 2. Optional Q1-only low-margin cases (default 0 per [P0-3])
     train_hard_au.sort(key=lambda x: x["_hard_key"])
     train_hard_tp.sort(key=lambda x: x["_hard_key"])
     n_hard = min(args.hard_cases_per_class, len(train_hard_au), len(train_hard_tp))
@@ -211,6 +223,8 @@ def main() -> None:
         "train_by_dataset": dict(Counter(r["dataset"] for r in train_all)),
         "train_by_quad": dict(Counter(r["quad"] for r in train_all)),
         "train_dis_by_quad": dict(q_counts),
+        "effective_quad_weight_sums": eff_quad_w_sums,
+        "effective_real_fake_weight_sums": eff_rf_w,
         "train_real_fake": dict(Counter("fake" if r["gt_fake"] else "real" for r in train_all)),
         "train_crop_sources": dict(Counter(r["crop_source"] for r in train_all)),
         "loso_all_n": len(loso_all_rows),

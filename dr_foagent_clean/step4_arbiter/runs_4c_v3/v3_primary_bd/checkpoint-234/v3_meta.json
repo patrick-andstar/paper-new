@@ -1,0 +1,10 @@
+{
+  "step": 234,
+  "fusion_mode": "bounded_decay",
+  "global_size": 512,
+  "local_size": 832,
+  "g_max": 1.0,
+  "kappa": 0.5,
+  "t_tanh": 2.5,
+  "lambda_rt": 0.85
+}

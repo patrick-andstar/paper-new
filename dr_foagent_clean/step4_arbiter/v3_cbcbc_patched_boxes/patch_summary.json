@@ -1,0 +1,27 @@
+{
+  "wall_sec": 200.16,
+  "gen_sec": 196.66,
+  "n_unique": 272,
+  "suites": {
+    "classic7": {
+      "n_targets": 145,
+      "n_valid_nonfull": 116,
+      "recovery_rate": 0.8
+    },
+    "sid500_p1_hf": {
+      "n_targets": 37,
+      "n_valid_nonfull": 37,
+      "recovery_rate": 1.0
+    },
+    "sid500_p2_png": {
+      "n_targets": 40,
+      "n_valid_nonfull": 39,
+      "recovery_rate": 0.975
+    },
+    "autosplice_loso": {
+      "n_targets": 72,
+      "n_valid_nonfull": 65,
+      "recovery_rate": 0.9028
+    }
+  }
+}

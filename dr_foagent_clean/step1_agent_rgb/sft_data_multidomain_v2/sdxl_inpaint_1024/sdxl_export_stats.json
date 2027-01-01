@@ -1,0 +1,10 @@
+{
+  "n_au": 800,
+  "n_tp": 800,
+  "wall_sec": 2564.3,
+  "mask_frac_median": 0.094,
+  "mask_frac_min": 0.0403,
+  "mask_frac_max": 0.2067,
+  "au_dir": "/root/autodl-tmp/dr_foagent_clean/step1_agent_rgb/sft_data_multidomain_v2/sdxl_inpaint_1024/sdxl_au",
+  "tp_dir": "/root/autodl-tmp/dr_foagent_clean/step1_agent_rgb/sft_data_multidomain_v2/sdxl_inpaint_1024/sdxl_tp"
+}

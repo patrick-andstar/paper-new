@@ -1,0 +1,528 @@
+{
+  "2184": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        262,
+        611,
+        296,
+        653
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(262,611),(296,653)<|box_end|></answer>"
+  },
+  "2506": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        0,
+        370,
+        542,
+        476
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,370),(542,476)<|box_end|></answer>"
+  },
+  "2607": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        165,
+        264,
+        278,
+        418
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(165,264),(278,418)<|box_end|></answer>"
+  },
+  "3630": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        0,
+        188,
+        1000,
+        734
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,188),(1000,734)<|box_end|></answer>"
+  },
+  "3937": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        291,
+        581,
+        993,
+        969
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(291,581),(993,969)<|box_end|></answer>"
+  },
+  "4022": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        847,
+        898,
+        899,
+        970
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(847,898),(899,970)<|box_end|></answer>"
+  },
+  "4198": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        58,
+        0,
+        1000,
+        988
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(58,0),(1000,988)<|box_end|></answer>"
+  },
+  "4499": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        648,
+        208,
+        716,
+        299
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(648,208),(716,299)<|box_end|></answer>"
+  },
+  "4569": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        98,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(98,1000)<|box_end|></answer>"
+  },
+  "5733": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        476,
+        960,
+        531,
+        990
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(476,960),(531,990)<|box_end|></answer>"
+  },
+  "5934": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        834,
+        641,
+        925,
+        716
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(834,641),(925,716)<|box_end|></answer>"
+  },
+  "6381": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        344,
+        784,
+        512,
+        875
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(344,784),(512,875)<|box_end|></answer>"
+  },
+  "7373": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        352,
+        242,
+        404,
+        362
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(352,242),(404,362)<|box_end|></answer>"
+  },
+  "7633": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        700,
+        308,
+        1000,
+        840
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(700,308),(1000,840)<|box_end|></answer>"
+  },
+  "7777": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        486,
+        140,
+        555,
+        172
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(486,140),(555,172)<|box_end|></answer>"
+  },
+  "7814": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        698,
+        150,
+        716,
+        200
+      ],
+      [
+        734,
+        194,
+        755,
+        240
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(698,150),(716,200)<|box_end|><|box_start|>(734,194),(755,240)<|box_end|><|box_start|>(762,200),(</answer>"
+  },
+  "8098": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        0,
+        641,
+        68,
+        713
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,641),(68,713)<|box_end|></answer>"
+  },
+  "8817": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        0,
+        258,
+        1000,
+        925
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,258),(1000,925)<|box_end|></answer>"
+  },
+  "8818": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "8947": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        565,
+        296,
+        784,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(565,296),(784,1000)<|box_end|></answer>"
+  },
+  "9132": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        234,
+        438,
+        528,
+        500
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(234,438),(528,500)<|box_end|></answer>"
+  },
+  "9528": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        0,
+        258,
+        224,
+        470
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,258),(224,470)<|box_end|></answer>"
+  },
+  "12532": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        684,
+        218,
+        800,
+        418
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(684,218),(800,418)<|box_end|></answer>"
+  },
+  "13164": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        0,
+        302,
+        180,
+        383
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,302),(180,383)<|box_end|></answer>"
+  },
+  "13443": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        109,
+        416,
+        240,
+        552
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(109,416),(240,552)<|box_end|></answer>"
+  },
+  "14333": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        207,
+        625,
+        388,
+        784
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(207,625),(388,784)<|box_end|></answer>"
+  },
+  "14956": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        353,
+        280,
+        688,
+        611
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(353,280),(688,611)<|box_end|></answer>"
+  },
+  "15067": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        42,
+        82,
+        988,
+        564
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(42,82),(988,564)<|box_end|></answer>"
+  },
+  "15794": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        0,
+        930,
+        60,
+        969
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,930),(60,969)<|box_end|></answer>"
+  },
+  "15974": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        0,
+        570,
+        144,
+        774
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,570),(144,774)<|box_end|></answer>"
+  },
+  "16311": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        419,
+        597,
+        474,
+        656
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(419,597),(474,656)<|box_end|></answer>"
+  },
+  "16868": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        11,
+        219,
+        1000,
+        906
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(11,219),(1000,906)<|box_end|></answer>"
+  },
+  "17244": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        762,
+        494,
+        782,
+        508
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(762,494),(782,508)<|box_end|></answer>"
+  },
+  "18320": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        153,
+        588,
+        210,
+        954
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(153,588),(210,954)<|box_end|></answer>"
+  },
+  "18379": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        18,
+        0,
+        465,
+        331
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(18,0),(465,331)<|box_end|></answer>"
+  },
+  "18808": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        168,
+        0,
+        212,
+        558
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(168,0),(212,558)<|box_end|></answer>"
+  },
+  "18900": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        585,
+        620,
+        891,
+        983
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(585,620),(891,983)<|box_end|></answer>"
+  },
+  "19105": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        116,
+        332,
+        160,
+        478
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(116,332),(160,478)<|box_end|></answer>"
+  },
+  "19189": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        356,
+        325,
+        643,
+        880
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(356,325),(643,880)<|box_end|></answer>"
+  },
+  "19446": {
+    "dataset": "sid_set",
+    "pred_boxes": [
+      [
+        195,
+        641,
+        274,
+        750
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(195,641),(274,750)<|box_end|></answer>"
+  }
+}

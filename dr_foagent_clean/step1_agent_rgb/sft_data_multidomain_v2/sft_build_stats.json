@@ -1,0 +1,73 @@
+{
+  "seed": 42,
+  "min_box_side": 32,
+  "casia2_per_class": 800,
+  "fr_enabled": false,
+  "aigc_enabled": true,
+  "aigc_name": "magicbrush",
+  "extra_domains": [
+    "sdxl_1024"
+  ],
+  "old_domain_n": 1600,
+  "modern_ps_n": 828,
+  "aigc_n": 2400,
+  "modern_domain_n": 3228,
+  "old_to_modern_ratio": 0.496,
+  "total_selected": 4828,
+  "pre_split_breakdown": {
+    "casia2": {
+      "au": 800,
+      "tp": 800
+    },
+    "imd2020": {
+      "au": 414,
+      "tp": 414
+    },
+    "magicbrush": {
+      "au": 400,
+      "tp": 400
+    },
+    "sdxl_1024": {
+      "au": 800,
+      "tp": 800
+    }
+  },
+  "train_n": 4586,
+  "val_n": 242,
+  "train_breakdown": {
+    "imd2020": {
+      "au": 393,
+      "tp": 393
+    },
+    "casia2": {
+      "au": 760,
+      "tp": 760
+    },
+    "sdxl_1024": {
+      "au": 760,
+      "tp": 760
+    },
+    "magicbrush": {
+      "au": 380,
+      "tp": 380
+    }
+  },
+  "val_breakdown": {
+    "casia2": {
+      "au": 40,
+      "tp": 40
+    },
+    "magicbrush": {
+      "au": 20,
+      "tp": 20
+    },
+    "sdxl_1024": {
+      "au": 40,
+      "tp": 40
+    },
+    "imd2020": {
+      "au": 21,
+      "tp": 21
+    }
+  }
+}

@@ -1,0 +1,1887 @@
+{
+  "134": {
+    "dataset": "casia1",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "710": {
+    "dataset": "casia1",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "732": {
+    "dataset": "casia1",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "758": {
+    "dataset": "casia1",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "768": {
+    "dataset": "casia1",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "837": {
+    "dataset": "casia1",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "1209": {
+    "dataset": "casia1",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "1519": {
+    "dataset": "casia1",
+    "pred_boxes": [
+      [
+        48,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(48,0),(1000,1000)<|box_end|></answer>"
+  },
+  "1520": {
+    "dataset": "casia1",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "1821": {
+    "dataset": "coverage",
+    "pred_boxes": [
+      [
+        387,
+        383,
+        534,
+        595
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(387,383),(534,595)<|box_end|></answer>"
+  },
+  "1896": {
+    "dataset": "coverage",
+    "pred_boxes": [
+      [
+        58,
+        101,
+        406,
+        629
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(58,101),(406,629)<|box_end|></answer>"
+  },
+  "1920": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        984
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,984)<|box_end|></answer>"
+  },
+  "1927": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        411,
+        966,
+        668
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,411),(966,668)<|box_end|></answer>"
+  },
+  "1943": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        528,
+        162,
+        633
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,528),(162,633)<|box_end|></answer>"
+  },
+  "1957": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "1958": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        88,
+        44,
+        809,
+        484
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(88,44),(809,484)<|box_end|></answer>"
+  },
+  "1975": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        353,
+        677,
+        618,
+        930
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(353,677),(618,930)<|box_end|></answer>"
+  },
+  "1982": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        516,
+        1000,
+        859
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,516),(1000,859)<|box_end|></answer>"
+  },
+  "1988": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        629,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,629),(1000,1000)<|box_end|></answer>"
+  },
+  "1995": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        154,
+        411,
+        383,
+        816
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(154,411),(383,816)<|box_end|></answer>"
+  },
+  "2012": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        460,
+        680,
+        812,
+        915
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(460,680),(812,915)<|box_end|></answer>"
+  },
+  "2029": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        364,
+        411,
+        762,
+        742
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(364,411),(762,742)<|box_end|></answer>"
+  },
+  "2031": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        269,
+        344,
+        710,
+        594
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(269,344),(710,594)<|box_end|></answer>"
+  },
+  "2047": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        441,
+        656,
+        984
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,441),(656,984)<|box_end|></answer>"
+  },
+  "2127": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "2154": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "2174": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        79,
+        281,
+        476,
+        633
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(79,281),(476,633)<|box_end|></answer>"
+  },
+  "2184": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        156,
+        125,
+        945,
+        609
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(156,125),(945,609)<|box_end|></answer>"
+  },
+  "2190": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        478,
+        375,
+        567,
+        434
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(478,375),(567,434)<|box_end|></answer>"
+  },
+  "2193": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        232,
+        312,
+        445,
+        387
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(232,312),(445,387)<|box_end|></answer>"
+  },
+  "2218": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        370,
+        691,
+        626,
+        922
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(370,691),(626,922)<|box_end|></answer>"
+  },
+  "2228": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        445,
+        387,
+        897,
+        781
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(445,387),(897,781)<|box_end|></answer>"
+  },
+  "2279": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        415,
+        234,
+        963,
+        281
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(415,234),(963,281)<|box_end|></answer>"
+  },
+  "2283": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        262,
+        320,
+        484,
+        621
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(262,320),(484,621)<|box_end|></answer>"
+  },
+  "2311": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        766,
+        714,
+        1000,
+        875
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(766,714),(1000,875)<|box_end|></answer>"
+  },
+  "2321": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "2345": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        953
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,953)<|box_end|></answer>"
+  },
+  "2374": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "2384": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "2385": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        266,
+        14,
+        529,
+        180
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(266,14),(529,180)<|box_end|></answer>"
+  },
+  "2408": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        125,
+        774,
+        310,
+        981
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(125,774),(310,981)<|box_end|></answer>"
+  },
+  "2410": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "2419": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        460,
+        328,
+        869,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(460,328),(869,1000)<|box_end|></answer>"
+  },
+  "2420": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        188,
+        476,
+        529,
+        698
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(188,476),(529,698)<|box_end|></answer>"
+  },
+  "2421": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        445,
+        411,
+        662,
+        781
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(445,411),(662,781)<|box_end|></answer>"
+  },
+  "2422": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        403,
+        328,
+        750,
+        844
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(403,328),(750,844)<|box_end|></answer>"
+  },
+  "2435": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        496,
+        803,
+        703
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,496),(803,703)<|box_end|></answer>"
+  },
+  "2439": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        151,
+        406,
+        873,
+        703
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(151,406),(873,703)<|box_end|></answer>"
+  },
+  "2442": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        213,
+        125,
+        596,
+        403
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(213,125),(596,403)<|box_end|></answer>"
+  },
+  "2447": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        303,
+        430,
+        667,
+        766
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(303,430),(667,766)<|box_end|></answer>"
+  },
+  "2448": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        195,
+        434
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(195,434)<|box_end|></answer>"
+  },
+  "2454": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        125,
+        774,
+        310,
+        981
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(125,774),(310,981)<|box_end|></answer>"
+  },
+  "2477": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        925,
+        0,
+        971,
+        133
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(925,0),(971,133)<|box_end|></answer>"
+  },
+  "2498": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        445,
+        665,
+        585,
+        806
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(445,665),(585,806)<|box_end|></answer>"
+  },
+  "2499": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        375,
+        0,
+        522,
+        281
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(375,0),(522,281)<|box_end|></answer>"
+  },
+  "2508": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        478,
+        441,
+        739,
+        606
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(478,441),(739,606)<|box_end|></answer>"
+  },
+  "2509": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        274,
+        344,
+        802,
+        621
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(274,344),(802,621)<|box_end|></answer>"
+  },
+  "2531": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        195,
+        1000,
+        418
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,195),(1000,418)<|box_end|></answer>"
+  },
+  "2532": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        399,
+        500,
+        440,
+        544
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(399,500),(440,544)<|box_end|></answer>"
+  },
+  "2535": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        585,
+        60,
+        945,
+        242
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(585,60),(945,242)<|box_end|></answer>"
+  },
+  "2549": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        250,
+        286,
+        404,
+        445
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(250,286),(404,445)<|box_end|></answer>"
+  },
+  "2568": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        724,
+        391,
+        875,
+        476
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(724,391),(875,476)<|box_end|></answer>"
+  },
+  "2573": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        246,
+        847,
+        863
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,246),(847,863)<|box_end|></answer>"
+  },
+  "2575": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        88,
+        476,
+        210,
+        844
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(88,476),(210,844)<|box_end|></answer>"
+  },
+  "2607": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        438,
+        422,
+        633,
+        597
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(438,422),(633,597)<|box_end|></answer>"
+  },
+  "2614": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        883,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,883),(1000,1000)<|box_end|></answer>"
+  },
+  "2618": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        529,
+        219,
+        605,
+        266
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(529,219),(605,266)<|box_end|></answer>"
+  },
+  "2621": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        855,
+        286,
+        935,
+        492
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(855,286),(935,492)<|box_end|></answer>"
+  },
+  "2624": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        228,
+        496,
+        375,
+        774
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(228,496),(375,774)<|box_end|></answer>"
+  },
+  "2630": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        498,
+        383,
+        719,
+        552
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(498,383),(719,552)<|box_end|></answer>"
+  },
+  "2635": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "2643": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        662,
+        293
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(662,293)<|box_end|></answer>"
+  },
+  "2650": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        781,
+        184,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,781),(184,1000)<|box_end|></answer>"
+  },
+  "2664": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        276,
+        184,
+        623,
+        383
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(276,184),(623,383)<|box_end|></answer>"
+  },
+  "2672": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        29,
+        19,
+        511,
+        445
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(29,19),(511,445)<|box_end|></answer>"
+  },
+  "2674": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        156,
+        242,
+        794,
+        629
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(156,242),(794,629)<|box_end|></answer>"
+  },
+  "2680": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        250,
+        0,
+        516,
+        504
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(250,0),(516,504)<|box_end|></answer>"
+  },
+  "2692": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        165,
+        258,
+        476
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,165),(258,476)<|box_end|></answer>"
+  },
+  "2757": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        425,
+        559,
+        471,
+        684
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(425,559),(471,684)<|box_end|></answer>"
+  },
+  "2763": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        438,
+        18,
+        688,
+        101
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(438,18),(688,101)<|box_end|></answer>"
+  },
+  "2765": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        492,
+        332,
+        960,
+        707
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(492,332),(960,707)<|box_end|></answer>"
+  },
+  "2770": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        121,
+        156,
+        428
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,121),(156,428)<|box_end|></answer>"
+  },
+  "2791": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        774,
+        544,
+        966,
+        698
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(774,544),(966,698)<|box_end|></answer>"
+  },
+  "2793": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        250,
+        112,
+        422
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,250),(112,422)<|box_end|></answer>"
+  },
+  "2800": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "2803": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "2808": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        112,
+        214,
+        262,
+        940
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(112,214),(262,940)<|box_end|></answer>"
+  },
+  "2812": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        127,
+        316,
+        266,
+        633
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(127,316),(266,633)<|box_end|></answer>"
+  },
+  "2816": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        391,
+        91,
+        559
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,391),(91,559)<|box_end|></answer>"
+  },
+  "2823": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "2836": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        612,
+        547,
+        719,
+        601
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(612,547),(719,601)<|box_end|></answer>"
+  },
+  "2839": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        138,
+        70,
+        1000,
+        856
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(138,70),(1000,856)<|box_end|></answer>"
+  },
+  "2842": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        484,
+        540,
+        643,
+        856
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(484,540),(643,856)<|box_end|></answer>"
+  },
+  "2852": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        344,
+        519,
+        488,
+        643
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(344,519),(488,643)<|box_end|></answer>"
+  },
+  "2853": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        88,
+        44,
+        808,
+        481
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(88,44),(808,481)<|box_end|></answer>"
+  },
+  "2855": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        141,
+        20,
+        215
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,141),(20,215)<|box_end|></answer>"
+  },
+  "2866": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        855,
+        680,
+        1000,
+        828
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(855,680),(1000,828)<|box_end|></answer>"
+  },
+  "2870": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        367,
+        161,
+        492,
+        367
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(367,161),(492,367)<|box_end|></answer>"
+  },
+  "2877": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        89,
+        484,
+        274,
+        665
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(89,484),(274,665)<|box_end|></answer>"
+  },
+  "2878": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        755,
+        441,
+        784,
+        496
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(755,441),(784,496)<|box_end|></answer>"
+  },
+  "2882": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        159,
+        387,
+        344,
+        684
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(159,387),(344,684)<|box_end|></answer>"
+  },
+  "2898": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        476,
+        375,
+        567,
+        434
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(476,375),(567,434)<|box_end|></answer>"
+  },
+  "2916": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        286,
+        248,
+        653
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,286),(248,653)<|box_end|></answer>"
+  },
+  "2926": {
+    "dataset": "cocoglide",
+    "pred_boxes": [
+      [
+        0,
+        109,
+        328,
+        835
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,109),(328,835)<|box_end|></answer>"
+  },
+  "3416": {
+    "dataset": "dso",
+    "pred_boxes": [
+      [
+        488,
+        120,
+        574,
+        188
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(488,120),(574,188)<|box_end|></answer>"
+  },
+  "3418": {
+    "dataset": "dso",
+    "pred_boxes": [
+      [
+        216,
+        611,
+        258,
+        688
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(216,611),(258,688)<|box_end|></answer>"
+  },
+  "3446": {
+    "dataset": "dso",
+    "pred_boxes": [
+      [
+        180,
+        555,
+        364,
+        834
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(180,555),(364,834)<|box_end|></answer>"
+  },
+  "3522": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        511,
+        528,
+        605,
+        695
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(511,528),(605,695)<|box_end|></answer>"
+  },
+  "3526": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "3539": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        0,
+        668,
+        110,
+        804
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,668),(110,804)<|box_end|></answer>"
+  },
+  "3557": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        474,
+        377,
+        562,
+        534
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(474,377),(562,534)<|box_end|></answer>"
+  },
+  "3564": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        565,
+        0,
+        684,
+        450
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(565,0),(684,450)<|box_end|></answer>"
+  },
+  "3585": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        516,
+        291,
+        565,
+        470
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(516,291),(565,470)<|box_end|></answer>"
+  },
+  "3599": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        244,
+        968,
+        359,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(244,968),(359,1000)<|box_end|></answer>"
+  },
+  "3603": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        643,
+        117,
+        1000,
+        500
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(643,117),(1000,500)<|box_end|></answer>"
+  },
+  "3631": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "3634": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        964
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,964)<|box_end|></answer>"
+  },
+  "3636": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        92,
+        162,
+        244,
+        398
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(92,162),(244,398)<|box_end|></answer>"
+  },
+  "3642": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "3659": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        51,
+        134
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(51,134)<|box_end|></answer>"
+  },
+  "3667": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        447,
+        354,
+        529,
+        623
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(447,354),(529,623)<|box_end|></answer>"
+  },
+  "3686": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        0,
+        228,
+        124,
+        880
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,228),(124,880)<|box_end|></answer>"
+  },
+  "3703": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        129,
+        678,
+        276,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(129,678),(276,1000)<|box_end|></answer>"
+  },
+  "3735": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        242,
+        160,
+        284,
+        879
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(242,160),(284,879)<|box_end|></answer>"
+  },
+  "3743": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "3746": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "3747": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        812,
+        314,
+        868,
+        524
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(812,314),(868,524)<|box_end|></answer>"
+  },
+  "3759": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        0,
+        668,
+        110,
+        804
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,668),(110,804)<|box_end|></answer>"
+  },
+  "3760": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        625,
+        88,
+        908,
+        375
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(625,88),(908,375)<|box_end|></answer>"
+  },
+  "3783": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        793,
+        864,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(793,864),(1000,1000)<|box_end|></answer>"
+  },
+  "3785": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        174,
+        46,
+        268,
+        166
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(174,46),(268,166)<|box_end|></answer>"
+  },
+  "3805": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        516,
+        291,
+        569,
+        470
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(516,291),(569,470)<|box_end|></answer>"
+  },
+  "3819": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        244,
+        968,
+        359,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(244,968),(359,1000)<|box_end|></answer>"
+  },
+  "3823": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        64,
+        547,
+        1000,
+        838
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(64,547),(1000,838)<|box_end|></answer>"
+  },
+  "3828": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        820,
+        784
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(820,784)<|box_end|></answer>"
+  },
+  "3832": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        216,
+        62,
+        1000,
+        280
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(216,62),(1000,280)<|box_end|></answer>"
+  },
+  "3837": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        89,
+        742,
+        633,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(89,742),(633,1000)<|box_end|></answer>"
+  },
+  "3845": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        658,
+        403,
+        762,
+        636
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(658,403),(762,636)<|box_end|></answer>"
+  },
+  "3861": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        762,
+        204,
+        925,
+        494
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(762,204),(925,494)<|box_end|></answer>"
+  },
+  "3862": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": false,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(1000,1000)<|box_end|></answer>"
+  },
+  "3879": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        0,
+        0,
+        51,
+        136
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(0,0),(51,136)<|box_end|></answer>"
+  },
+  "3907": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        207,
+        255,
+        260,
+        325
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(207,255),(260,325)<|box_end|></answer>"
+  },
+  "3915": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        559,
+        537,
+        613,
+        570
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(559,537),(613,570)<|box_end|></answer>"
+  },
+  "3923": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        129,
+        678,
+        276,
+        1000
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(129,678),(276,1000)<|box_end|></answer>"
+  },
+  "3924": {
+    "dataset": "korus",
+    "pred_boxes": [
+      [
+        87,
+        331,
+        230,
+        514
+      ]
+    ],
+    "has_valid_nonfull_box": true,
+    "raw_output": "<answer>fake, <|box_start|>(87,331),(230,514)<|box_end|></answer>"
+  }
+}

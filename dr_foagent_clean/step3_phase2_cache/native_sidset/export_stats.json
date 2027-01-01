@@ -1,0 +1,8 @@
+{
+  "total_n": 20000,
+  "au_n": 10000,
+  "tp_n": 10000,
+  "sentinel800_overlap_found": 500,
+  "strictly_unseen_n": 19500,
+  "elapsed_sec": 2319.5
+}

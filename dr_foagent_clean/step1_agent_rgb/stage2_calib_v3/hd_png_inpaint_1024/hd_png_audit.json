@@ -1,0 +1,40 @@
+{
+  "gen_stats": {
+    "n_au": 400,
+    "n_tp": 400,
+    "wall_sec": 512.9,
+    "mask_frac_median": 0.1713,
+    "diff15_in_median": 0.7696,
+    "diff_out_nonzero_max": 0.0,
+    "ar_auc": 0.5,
+    "area_auc": 0.5
+  },
+  "crisp_localized_png": {
+    "1base_zeroshot": {
+      "n": 800,
+      "ACC": 0.7063,
+      "FPR": 0.3075,
+      "FNR": 0.28,
+      "AUROC": 0.7859,
+      "z_au_mean": -2.5566,
+      "z_tp_mean": 5.9619,
+      "z_mid": 1.7027,
+      "z_sep": 8.5184,
+      "opt_t": 3.875,
+      "opt_acc": 0.7288
+    },
+    "md_step200": {
+      "n": 800,
+      "ACC": 0.7262,
+      "FPR": 0.1575,
+      "FNR": 0.39,
+      "AUROC": 0.7857,
+      "z_au_mean": -2.5466,
+      "z_tp_mean": 0.7919,
+      "z_mid": -0.8773,
+      "z_sep": 3.3384,
+      "opt_t": 0.0,
+      "opt_acc": 0.7262
+    }
+  }
+}

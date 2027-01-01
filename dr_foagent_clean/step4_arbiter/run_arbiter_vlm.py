@@ -403,8 +403,9 @@ def run_hf_arbiter_prefill(
     if adapter_path:
         from peft import PeftModel
 
+        # Keep live fp32 PEFT adapter under bf16 autocast to match train-time LOSO eval bit-for-bit
+        # and prevent bf16 merge truncation of small LoRA deltas ([M1-P0-2] lesson).
         model = PeftModel.from_pretrained(model, adapter_path)
-        model = model.merge_and_unload()
     model.eval()
 
     def _build_prompt(user_text: str) -> str:
@@ -448,7 +449,7 @@ def run_hf_arbiter_prefill(
                 images.extend([vg, vl, vh])
         inputs = processor(text=texts, images=images, padding=True, return_tensors="pt")
         inputs = inputs.to(model.device, non_blocking=True)
-        with torch.inference_mode():
+        with torch.inference_mode(), torch.amp.autocast("cuda", dtype=torch.bfloat16):
             outputs = model(**inputs, use_cache=False, logits_to_keep=1)
             last_logits = outputs.logits[:, -1, :].float()
         lf = last_logits[:, fake_id].cpu().numpy()
@@ -523,7 +524,7 @@ def run_hf_arbiter_prefill(
                 if err is not None:
                     raise err
                 inputs = inputs.to(model.device, non_blocking=True)
-                with torch.inference_mode():
+                with torch.inference_mode(), torch.amp.autocast("cuda", dtype=torch.bfloat16):
                     outputs = model(**inputs, use_cache=False, logits_to_keep=1)
                     last_logits = outputs.logits[:, -1, :].float()
                 for i, item in enumerate(batch):
@@ -702,9 +703,10 @@ def main() -> None:
     wrong_m = compute_image_metrics(w_gts, probs=[sigmoid(z) for z in w_zs], preds=[z > 0 for z in w_zs]) if w_gts else {}
     right_m = compute_image_metrics(r_gts, probs=[sigmoid(z) for z in r_zs], preds=[z > 0 for z in r_zs]) if r_gts else {}
 
-    base_scores = np.asarray([r["aligned_score"] for r in all_rows], dtype=np.float64)
-    base_preds = np.asarray([r["aligned_pred"] for r in all_rows], dtype=bool)
+    # [P0-EVAL-1 FIX] Unified logit-scale probability sigmoid(z_sum) so agreement & disagreement scores share one monotonic scale
     z_sum_arr = np.asarray([r["z_sum"] for r in all_rows], dtype=np.float64)
+    base_scores = np.asarray([sigmoid(float(z)) for z in z_sum_arr], dtype=np.float64)
+    base_preds = np.asarray([r["aligned_pred"] for r in all_rows], dtype=bool)
 
     summary_rows: Dict[str, Any] = {
         "Aligned_0.5_0.5 (Baseline)": eval_full_flow(all_rows, base_scores, base_preds, ds_order),

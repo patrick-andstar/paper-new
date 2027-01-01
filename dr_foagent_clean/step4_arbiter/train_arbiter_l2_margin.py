@@ -101,7 +101,7 @@ def evaluate_loso(
     dis_items = loso_payload["dis_items"]
 
     z_by_idx: Dict[int, float] = {}
-    with torch.inference_mode():
+    with torch.inference_mode(), torch.amp.autocast("cuda", dtype=torch.bfloat16):
         for start in range(0, len(dis_items), eval_batch_size):
             batch = dis_items[start : start + eval_batch_size]
             texts = [prompt_text] * len(batch)
@@ -142,9 +142,9 @@ def evaluate_loso(
     right_m = compute_image_metrics(r_gts, probs=[sigmoid(z) for z in r_zs], preds=[z > 0 for z in r_zs]) if r_gts else {}
     follow_rgb_rate = follow_rgb_cnt / max(1, len(dis_rows))
 
-    # Full-flow baseline vs Direct Isomorphic Residual (z_sum + gamma * z_arb)
+    # Full-flow baseline vs Direct Isomorphic Residual (z_sum + gamma * z_arb) — unified sigmoid(z) scale ([P0-EVAL-1 FIX])
     all_gts = [bool(r["gt_fake"]) for r in all_rows]
-    base_probs = [float(r["aligned_score"]) for r in all_rows]
+    base_probs = [sigmoid(float(r["z_sum"])) for r in all_rows]
     base_preds = [bool(r["aligned_pred"]) for r in all_rows]
     base_m = compute_image_metrics(all_gts, probs=base_probs, preds=base_preds)
 
@@ -155,7 +155,7 @@ def evaluate_loso(
         w2r = r2w = 0
         for r in all_rows:
             if not r["is_disagreement"]:
-                probs_f.append(float(r["aligned_score"]))
+                probs_f.append(sigmoid(float(r["z_sum"])))
                 preds_f.append(bool(r["aligned_pred"]))
             else:
                 zf = float(r["z_sum"]) + g * z_by_idx[int(r["idx"])]
@@ -185,7 +185,7 @@ def evaluate_loso(
     w2r_c = r2w_c = 0
     for r in all_rows:
         if not r["is_disagreement"]:
-            probs_c.append(float(r["aligned_score"]))
+            probs_c.append(sigmoid(float(r["z_sum"])))
             preds_c.append(bool(r["aligned_pred"]))
         else:
             zf = float(r["z_sum"]) + 0.5 * (z_by_idx[int(r["idx"])] - z_mean) / z_std
@@ -232,6 +232,7 @@ def evaluate_loso(
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model-path", default=str(CLEAN_ROOT / "models" / "Qwen3-VL-4B-Instruct"))
+    ap.add_argument("--init-adapter", default="", help="Optional PEFT adapter dir to warm-start from (e.g. direct -> joint)")
     ap.add_argument("--train-json", required=True, help="JSON list of pure-visual training items")
     ap.add_argument("--loso-val-json", required=True, help="JSON dict with all_rows + dis_items for held-out LOSO source")
     ap.add_argument("--out-dir", required=True)
@@ -308,28 +309,36 @@ def main() -> None:
     else:
         target_regex = llm_regex
 
-    # Full unfreeze of Aligner (merger + Qwen3-VL multi-scale deepstack_merger_list) saved cleanly via modules_to_save
+    # Full unfreeze of Aligner (merger + each child of Qwen3-VL multi-scale deepstack_merger_list)
     modules_to_save = ["merger"]
     if hasattr(base_model.model.visual, "deepstack_merger_list"):
-        modules_to_save.append("deepstack_merger_list")
+        for ds_i in range(len(base_model.model.visual.deepstack_merger_list)):
+            modules_to_save.append(f"deepstack_merger_list.{ds_i}")
 
-    lora_cfg = LoraConfig(
-        r=args.lora_rank,
-        lora_alpha=args.lora_alpha,
-        lora_dropout=0.05,
-        bias="none",
-        target_modules=target_regex,
-        modules_to_save=modules_to_save,
-    )
-    model = get_peft_model(base_model, lora_cfg)
+    if args.init_adapter:
+        from peft import PeftModel
+        print(f"[INIT-ADAPTER] Loading warm-start PEFT adapter from {args.init_adapter} (is_trainable=True)", flush=True)
+        model = PeftModel.from_pretrained(base_model, args.init_adapter, is_trainable=True)
+    else:
+        lora_cfg = LoraConfig(
+            r=args.lora_rank,
+            lora_alpha=args.lora_alpha,
+            lora_dropout=0.05,
+            bias="none",
+            target_modules=target_regex,
+            modules_to_save=modules_to_save,
+        )
+        model = get_peft_model(base_model, lora_cfg)
     model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model.enable_input_require_grads()
 
     # Split trainable parameters into 3 monitored groups (LLM_LoRA, ViT_LoRA, Aligner_Full)
+    # Promote ALL trainable weights to fp32 master weights to prevent bf16 ULP freeze (same root cause as [M1-P0-1])!
     llm_params, vit_params, aligner_params = [], [], []
     for name, p in model.named_parameters():
         if not p.requires_grad:
             continue
+        p.data = p.data.float()
         if "merger" in name:
             aligner_params.append(p)
         elif "visual.blocks" in name:
@@ -341,14 +350,18 @@ def main() -> None:
     n_vit = sum(p.numel() for p in vit_params)
     n_aln = sum(p.numel() for p in aligner_params)
     n_tot = sum(p.numel() for p in model.parameters())
+    assert all(p.dtype == torch.float32 for p in llm_params + vit_params + aligner_params), "Trainable params must be fp32!"
     print(
-        f"[PARAMS] trainable={(n_llm+n_vit+n_aln)/1e6:.2f}M / {n_tot/1e6:.1f}M "
-        f"(LLM_LoRA={n_llm/1e6:.2f}M, ViT_Top_LoRA={n_vit/1e6:.2f}M, Aligner_Full={n_aln/1e6:.2f}M)",
+        f"[PARAMS-FP32] trainable={(n_llm+n_vit+n_aln)/1e6:.2f}M / {n_tot/1e6:.1f}M "
+        f"(LLM_LoRA_fp32={n_llm/1e6:.2f}M, ViT_Top_LoRA_fp32={n_vit/1e6:.2f}M, Aligner_Full_fp32={n_aln/1e6:.2f}M)",
         flush=True,
     )
     assert n_llm > 0 and n_aln > 0, "Expected non-empty LLM_LoRA and Aligner trainable params!"
     if args.unfreeze_mode == "llm_aligner_vit2":
         assert n_vit > 0, "Expected non-empty ViT top-block LoRA params!"
+
+    aln_init_snaps = [p.detach().clone() for p in aligner_params] if args.smoke_steps > 0 else []
+    vit_init_snaps = [p.detach().clone() for p in vit_params] if args.smoke_steps > 0 else []
 
     param_groups = [
         {"params": llm_params, "lr": args.lr_llm, "weight_decay": args.weight_decay, "name": "llm"},
@@ -368,10 +381,35 @@ def main() -> None:
 
     scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)
 
+    # Built-in eval_batch_size=4 vs bs=1 numerical parity check (fixes [P1-2])
+    dis_check = loso_payload["dis_items"][:4]
+    if len(dis_check) >= 2:
+        model.eval()
+        with torch.inference_mode(), torch.amp.autocast("cuda", dtype=torch.bfloat16):
+            imgs4 = []
+            for it in dis_check:
+                vg, vl, vh = render_3views(it["native_path"], it["pm832_lb_path"], it["crop_xyxy"], canvas_size=args.canvas_size)
+                imgs4.extend([vg, vl, vh])
+            in4 = processor(text=[prompt_text] * len(dis_check), images=imgs4, padding=True, return_tensors="pt").to(model.device)
+            l4 = model(**in4, use_cache=False, logits_to_keep=1).logits[:, -1, :].float()
+            z4 = (l4[:, fake_id] - l4[:, real_id]).cpu().tolist()
+            z1 = []
+            for it in dis_check:
+                in1 = encode_single_item(processor, prompt_text, it, canvas_size=args.canvas_size).to(model.device)
+                l1 = model(**in1, use_cache=False, logits_to_keep=1).logits[:, -1, :].float()
+                z1.append(float((l1[0, fake_id] - l1[0, real_id]).item()))
+        max_bs_diff = max(abs(a - b) for a, b in zip(z4, z1))
+        print(f"[PARITY CHECK] eval bs={len(dis_check)} vs bs=1 max|dz| = {max_bs_diff:.5f}", flush=True)
+        eval_bs_safe = 4 if max_bs_diff < 0.25 else 1
+        if eval_bs_safe == 1:
+            print("[PARITY WARN] Left-padding drift detected; falling back to eval_batch_size=1 for exact eval!", flush=True)
+    else:
+        eval_bs_safe = 1
+
     history: List[Dict[str, Any]] = []
     if args.smoke_steps == 0:
         print("[EVAL Step 0] Zero-Shot LOSO baseline...", flush=True)
-        ev0 = evaluate_loso(model, processor, prompt_text, loso_payload, fake_id, real_id, args.gamma, args.canvas_size)
+        ev0 = evaluate_loso(model, processor, prompt_text, loso_payload, fake_id, real_id, args.gamma, args.canvas_size, eval_batch_size=eval_bs_safe)
         ev0["step"] = 0
         history.append(ev0)
         print(
@@ -413,10 +451,15 @@ def main() -> None:
 
         pbar = tqdm(order, desc=f"Epoch {ep+1}/{n_epochs_run}")
         for idx_in_ep, item in enumerate(pbar):
+            # Exact window divisor for final residual batch (fixes [P1-2])
+            if accum_cnt == 0:
+                rem_in_ep = len(order) - idx_in_ep
+                cur_window = min(args.grad_accum, rem_in_ep)
             inputs = encode_single_item(processor, prompt_text, item, canvas_size=args.canvas_size)
             inputs = inputs.to(model.device, non_blocking=True)
-            out = model(**inputs, use_cache=False, logits_to_keep=1)
-            last_logits = out.logits[:, -1, :].float()
+            with torch.amp.autocast("cuda", dtype=torch.bfloat16):
+                out = model(**inputs, use_cache=False, logits_to_keep=1)
+                last_logits = out.logits[:, -1, :].float()
             z_arb = last_logits[:, fake_id] - last_logits[:, real_id]
 
             y = torch.tensor([1.0 if item["gt_fake"] else 0.0], device=z_arb.device, dtype=torch.float32)
@@ -432,7 +475,7 @@ def main() -> None:
             else:
                 loss = w * loss_direct
 
-            (loss / float(args.grad_accum)).backward()
+            (loss / float(cur_window)).backward()
             accum_loss += float(loss.detach().item())
             accum_direct += float(loss_direct.detach().item())
             accum_cnt += 1
@@ -467,12 +510,21 @@ def main() -> None:
                 accum_cnt = 0
 
                 if args.smoke_steps > 0 and opt_step >= args.smoke_steps:
+                    aln_changed = sum(int((p.detach() != p0).sum().item()) for p, p0 in zip(aligner_params, aln_init_snaps))
+                    aln_total = sum(p.numel() for p in aligner_params)
+                    aln_pct = 100.0 * aln_changed / max(1, aln_total)
+                    vit_changed = sum(int((p.detach() != p0).sum().item()) for p, p0 in zip(vit_params, vit_init_snaps))
+                    vit_total = sum(p.numel() for p in vit_params)
+                    vit_pct = 100.0 * vit_changed / max(1, vit_total) if vit_total else 0.0
                     print(
                         f"[SMOKE PASS] {opt_step} steps finished in {time.time()-t_start:.1f}s, "
                         f"peak_VRAM={peak_gb:.2f}GiB (budget<=21.5GiB), "
-                        f"grad_nonzero: llm={g_llm>0}, vit={g_vit>0}, aln={g_aln>0}",
+                        f"grad_nonzero: llm={g_llm>0}, vit={g_vit>0}, aln={g_aln>0}, "
+                        f"aligner_updated={aln_changed}/{aln_total} ({aln_pct:.2f}%), "
+                        f"vit_updated={vit_changed}/{vit_total} ({vit_pct:.2f}%)",
                         flush=True,
                     )
+                    assert aln_pct > 90.0, f"Aligner weights appear frozen ({aln_pct:.2f}% updated)!"
                     return
 
                 need_eval = (opt_step % args.eval_steps == 0) or (idx_in_ep == len(order) - 1)
@@ -480,7 +532,7 @@ def main() -> None:
                     ckpt_dir = out_dir / f"checkpoint-{opt_step}"
                     model.save_pretrained(str(ckpt_dir))
                     ev = evaluate_loso(
-                        model, processor, prompt_text, loso_payload, fake_id, real_id, args.gamma, args.canvas_size
+                        model, processor, prompt_text, loso_payload, fake_id, real_id, args.gamma, args.canvas_size, eval_batch_size=eval_bs_safe
                     )
                     ev["step"] = opt_step
                     ev["epoch"] = round(ep + (idx_in_ep + 1) / len(order), 3)

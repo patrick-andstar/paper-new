@@ -1,0 +1,15 @@
+{
+  "merger_diffs": {
+    "merger": 0.365701,
+    "deepstack_0": 0.39273,
+    "deepstack_1": 0.376965,
+    "deepstack_2": 0.391929
+  },
+  "parity_16": {
+    "n": 16,
+    "max_abs_dz": 0.125,
+    "mean_abs_dz": 0.03906,
+    "mean_signed_dz": -0.02344,
+    "pass_strict_008": false
+  }
+}

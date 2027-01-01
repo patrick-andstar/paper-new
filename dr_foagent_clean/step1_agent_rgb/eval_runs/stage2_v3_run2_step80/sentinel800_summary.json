@@ -1,0 +1,146 @@
+{
+  "tag": "stage2_v3_run2_step80",
+  "suite": "sentinel800",
+  "model_path": "/root/autodl-tmp/dr_foagent_clean/step1_agent_rgb/stage2_calib_v3/merged_stage2_run2_step80",
+  "total_n": 800,
+  "decision_source": "hf_exact_z_rgb",
+  "hf_vllm_agree_rate": 0.99,
+  "per_dataset_agree_rate": {
+    "nist16_s300": 0.9933,
+    "sid_set_s500": 0.988
+  },
+  "format_valid_rate": 1.0,
+  "tool_call_leak_rate": 0.0,
+  "vllm_finish_length_rate": 0.0,
+  "exact_z_rgb_fallback_rate": 0.0,
+  "top1_is_real_or_fake_rate": 1.0,
+  "bbox_stats_overall": {
+    "n_pred_fake": 292,
+    "n_vllm_fake": 294,
+    "n_boxed": 289,
+    "valid_box_rate_on_pred_fake": 0.9897,
+    "valid_box_rate_on_vllm_fake": 1.0,
+    "ghost_box_cleared_count": 5,
+    "hf_fake_missing_box_count": 3,
+    "fullframe_box_count": 2,
+    "fullframe_box_rate_on_boxed": 0.0069
+  },
+  "bbox_stats_per_dataset": {
+    "nist16_s300": {
+      "n_pred_fake": 150,
+      "n_vllm_fake": 152,
+      "n_boxed": 150,
+      "valid_box_rate_on_pred_fake": 1.0,
+      "valid_box_rate_on_vllm_fake": 1.0,
+      "ghost_box_cleared_count": 2,
+      "hf_fake_missing_box_count": 0,
+      "fullframe_box_count": 1,
+      "fullframe_box_rate_on_boxed": 0.0067
+    },
+    "sid_set_s500": {
+      "n_pred_fake": 142,
+      "n_vllm_fake": 142,
+      "n_boxed": 139,
+      "valid_box_rate_on_pred_fake": 0.9789,
+      "valid_box_rate_on_vllm_fake": 1.0,
+      "ghost_box_cleared_count": 3,
+      "hf_fake_missing_box_count": 3,
+      "fullframe_box_count": 1,
+      "fullframe_box_rate_on_boxed": 0.0072
+    }
+  },
+  "per_dataset": {
+    "nist16_s300": {
+      "n": 300,
+      "n_tp": 150,
+      "n_au": 150,
+      "TP": 101,
+      "FP": 49,
+      "TN": 101,
+      "FN": 49,
+      "ACC": 0.6733,
+      "Class_F1": 0.6733,
+      "FPR": 0.3267,
+      "FNR": 0.3267,
+      "AUROC": 0.7632,
+      "ECE": 0.1858
+    },
+    "sid_set_s500": {
+      "n": 500,
+      "n_tp": 250,
+      "n_au": 250,
+      "TP": 132,
+      "FP": 10,
+      "TN": 240,
+      "FN": 118,
+      "ACC": 0.744,
+      "Class_F1": 0.6735,
+      "FPR": 0.04,
+      "FNR": 0.472,
+      "AUROC": 0.9365,
+      "ECE": 0.2072
+    }
+  },
+  "per_dataset_vllm": {
+    "nist16_s300": {
+      "n": 300,
+      "n_tp": 150,
+      "n_au": 150,
+      "TP": 102,
+      "FP": 50,
+      "TN": 100,
+      "FN": 48,
+      "ACC": 0.6733,
+      "Class_F1": 0.6755,
+      "FPR": 0.3333,
+      "FNR": 0.32,
+      "AUROC": 0.7632,
+      "ECE": 0.1858
+    },
+    "sid_set_s500": {
+      "n": 500,
+      "n_tp": 250,
+      "n_au": 250,
+      "TP": 132,
+      "FP": 10,
+      "TN": 240,
+      "FN": 118,
+      "ACC": 0.744,
+      "Class_F1": 0.6735,
+      "FPR": 0.04,
+      "FNR": 0.472,
+      "AUROC": 0.9365,
+      "ECE": 0.2072
+    }
+  },
+  "weighted": {
+    "datasets": [
+      "nist16_s300",
+      "sid_set_s500"
+    ],
+    "total_n": 800,
+    "W_ACC": 0.7175,
+    "W_F1": 0.6734,
+    "Macro_ACC": 0.7087,
+    "Macro_F1": 0.6734,
+    "Macro_FPR": 0.1833,
+    "Macro_FNR": 0.3993,
+    "Macro_AUROC": 0.8498,
+    "Macro_ECE": 0.1965
+  },
+  "weighted_vllm": {
+    "datasets": [
+      "nist16_s300",
+      "sid_set_s500"
+    ],
+    "total_n": 800,
+    "W_ACC": 0.7175,
+    "W_F1": 0.6743,
+    "Macro_ACC": 0.7087,
+    "Macro_F1": 0.6745,
+    "Macro_FPR": 0.1866,
+    "Macro_FNR": 0.396,
+    "Macro_AUROC": 0.8498,
+    "Macro_ECE": 0.1965
+  }
+}

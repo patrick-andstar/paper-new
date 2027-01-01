@@ -1,0 +1,48 @@
+{
+  "blacklist_counts": {
+    "classic7": 4148,
+    "sentinel800": 800,
+    "stage2_train_and_autosplice": 4028,
+    "autosplice_native": 1710
+  },
+  "hamming_thresh": 28,
+  "lorenzo_splicing_removed": true,
+  "autosplice_loso_n": 1710,
+  "object_removal": {
+    "raw_valid_pairs": 6479,
+    "dropped_blacklist": 0,
+    "clean_pairs": 6479,
+    "unique_base_clusters": 622,
+    "selected_au": 311,
+    "selected_tp": 311,
+    "ar_auc": 0.50114,
+    "area_auc": 0.50169,
+    "au_vs_tp_dhash_hits_le28": 0,
+    "ext_au": {
+      ".png": 311
+    },
+    "ext_tp": {
+      ".png": 311
+    }
+  },
+  "inpaint_coco": {
+    "raw_valid_pairs": 1001,
+    "dropped_blacklist": 9,
+    "clean_pairs": 992,
+    "unique_base_clusters": 824,
+    "selected_au": 412,
+    "selected_tp": 412,
+    "ar_auc": 0.5,
+    "area_auc": 0.5,
+    "au_vs_tp_dhash_hits_le28": 0,
+    "ext_au": {
+      ".png": 412
+    },
+    "ext_tp": {
+      ".png": 412
+    }
+  },
+  "cross_source_or_vs_ic_hits": 0,
+  "total_pool": 3156,
+  "new_only_train_total": 1446
+}

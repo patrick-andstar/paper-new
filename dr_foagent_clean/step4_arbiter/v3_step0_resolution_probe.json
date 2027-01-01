@@ -1,0 +1,89 @@
+{
+  "probe_n": 200,
+  "train_vram_probe": {
+    "4view_832x4": {
+      "oom": false,
+      "global_size": 832,
+      "local_size": 832,
+      "seq_len": 2932,
+      "peak_vram_gib": 13.88,
+      "sec_per_sample": 1.685,
+      "est_212_steps_hours": 1.59,
+      "aligner_updated_pct": 100.0
+    },
+    "4view_512_832": {
+      "oom": false,
+      "global_size": 512,
+      "local_size": 832,
+      "seq_len": 2092,
+      "peak_vram_gib": 20.95,
+      "sec_per_sample": 1.023,
+      "est_212_steps_hours": 0.96,
+      "aligner_updated_pct": 100.0
+    },
+    "4view_512_768": {
+      "oom": false,
+      "global_size": 512,
+      "local_size": 768,
+      "seq_len": 1892,
+      "peak_vram_gib": 20.92,
+      "sec_per_sample": 0.899,
+      "est_212_steps_hours": 0.85,
+      "aligner_updated_pct": 100.0
+    }
+  },
+  "zeroshot_quality_probe": {
+    "4view_832x4": {
+      "n": 200,
+      "dis_AUROC": 0.5643,
+      "rp1_AUROC": 0.6513,
+      "rp0_AUROC": 0.4809,
+      "trad6_AUROC": 0.5918,
+      "cocoglide_AUROC": 0.4722,
+      "wrong_AUROC": 0.646,
+      "z_mean": 2.891,
+      "z_std": 2.993,
+      "sec_per_img": 0.733,
+      "peak_infer_vram_gib": 8.83
+    },
+    "4view_512_832": {
+      "n": 200,
+      "dis_AUROC": 0.5769,
+      "rp1_AUROC": 0.6965,
+      "rp0_AUROC": 0.4821,
+      "trad6_AUROC": 0.5999,
+      "cocoglide_AUROC": 0.5113,
+      "wrong_AUROC": 0.7143,
+      "z_mean": 3.226,
+      "z_std": 2.753,
+      "sec_per_img": 0.489,
+      "peak_infer_vram_gib": 8.66
+    },
+    "4view_512_768": {
+      "n": 200,
+      "dis_AUROC": 0.5636,
+      "rp1_AUROC": 0.6704,
+      "rp0_AUROC": 0.4519,
+      "trad6_AUROC": 0.5724,
+      "cocoglide_AUROC": 0.5286,
+      "wrong_AUROC": 0.6894,
+      "z_mean": 3.243,
+      "z_std": 2.666,
+      "sec_per_img": 0.434,
+      "peak_infer_vram_gib": 8.62
+    },
+    "legacy_3view_832": {
+      "n": 200,
+      "dis_AUROC": 0.5665,
+      "rp1_AUROC": 0.6904,
+      "rp0_AUROC": 0.4412,
+      "trad6_AUROC": 0.5933,
+      "cocoglide_AUROC": 0.4792,
+      "wrong_AUROC": 0.587,
+      "z_mean": -10.414,
+      "z_std": 5.065,
+      "sec_per_img": 0.572,
+      "peak_infer_vram_gib": 8.7
+    }
+  }
+}
