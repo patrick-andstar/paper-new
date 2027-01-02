@@ -1,0 +1,57 @@
+{
+  "wall_sec": 416.4,
+  "std_spec_as": 1.0014,
+  "locked_beta": 0.0,
+  "suites": {
+    "autosplice": {
+      "n": 1710,
+      "spec_auc": 0.6464,
+      "mmf_auc": 0.8463,
+      "fused_auc": 0.8463,
+      "delta_auc": 0.0
+    },
+    "cocoglide": {
+      "n": 1024,
+      "spec_auc": 0.5321,
+      "mmf_auc": 0.7554,
+      "fused_auc": 0.7554,
+      "delta_auc": 0.0
+    },
+    "korus": {
+      "n": 440,
+      "spec_auc": 0.5199,
+      "mmf_auc": 0.8027,
+      "fused_auc": 0.8027,
+      "delta_auc": 0.0
+    },
+    "dso": {
+      "n": 200,
+      "spec_auc": 0.6554,
+      "mmf_auc": 0.9713,
+      "fused_auc": 0.9713,
+      "delta_auc": 0.0
+    },
+    "sid500_nat": {
+      "n": 500,
+      "spec_auc": 0.7434,
+      "mmf_auc": 0.7554,
+      "fused_auc": 0.7554,
+      "delta_auc": 0.0
+    },
+    "grip": {
+      "n": 160,
+      "spec_auc": 0.492,
+      "mmf_auc": 0.5355,
+      "fused_auc": 0.5355,
+      "delta_auc": 0.0
+    },
+    "sid500_rejpg95": {
+      "n": 500,
+      "spec_auc": 0.7587,
+      "mmf_auc": 0.7554,
+      "fused_auc": 0.7554,
+      "delta_auc": 0.0
+    }
+  },
+  "gate_go": false
+}

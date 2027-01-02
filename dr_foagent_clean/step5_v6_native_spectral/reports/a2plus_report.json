@@ -1,0 +1,28 @@
+{
+  "verdict": "EARLY_STOP_KEEP_V51",
+  "stage_a_hist": [
+    {
+      "tag": "stageA_step102",
+      "race_score": 0.7835,
+      "orig": {
+        "dis_auc": 0.833,
+        "aw_auc": 0.7826,
+        "sel": 0.8078,
+        "z_mean": 0.128,
+        "z_au": -0.964,
+        "z_tp": 1.397,
+        "z_std": 2.15
+      },
+      "at256": {
+        "dis_auc": 0.7874,
+        "aw_auc": 0.6661,
+        "sel": 0.7268,
+        "z_mean": 0.139,
+        "z_au": -0.677,
+        "z_tp": 1.087,
+        "z_std": 1.858
+      },
+      "ckpt": "/root/autodl-tmp/dr_foagent_clean/step5_v6_native_spectral/a2plus_p8_256aug/stageA_step102"
+    }
+  ]
+}

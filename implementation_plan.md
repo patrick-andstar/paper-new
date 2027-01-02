@@ -721,4 +721,21 @@ flowchart TD
 ### 3. 诚实预期区间（对照 `v5.1: C7 87.20% / Full-9 P1 85.24%`）
 - **保底底线**：最差情况 0 损失保留已双备份的 `v5.1`，GPU 归零、盘余 `>= 38 GB`，并完整交付 `2×2` 消融数据；
 - **合理目标区间（`Module A` 或 `Module B` 或 `A + B` 生效）**：`Classic-7 88.0%–89.2%`、`CocoGlide 79.0%–81.2%`（冲击 **8/9 列全胜 ForgeryVCR**）、`Korus 73.0%–75.0%`、`SID-P1 86.2%–86.8%`、`SID-P2 79.0%–81.0%`、`Full-9 P1 85.6%–86.6%`（超论文 Table 1 `82.32%` `+3.3% ~ +4.3%`）。
-- **Gate 3（20,640 终局盲测）**：仍锁定由人工审阅晨报后放行；Stage 2.5（原生 `Agent-RGB` 微调）视晨报 `Q4-FN` 残余量由人工另行决定。
+- **Gate 3（20,640 终局盲测）**：**已于 2027-01-02 经人工放行，用锁定 `v5.1`（SHA256 `e1ab56a157c8`）一次性跑通并永久冻结**（耗时 `4h 57m`，原始报告 [gate3_final_blind_report.json](file:///Users/partrick_star/Desktop/论文最新版/dr_foagent_clean/step5_v6_native_spectral/reports/gate3_final_blind_report.json)，完整入稿主表 [gate3_final_paper_tables.md](file:///Users/partrick_star/Desktop/论文最新版/gate3_final_paper_tables.md)）：
+  - **Full-9 Official P1 (`25,588`)**：**Weighted ACC = `86.58%`（vs ForgeryVCR Table 1 `82.37%` -> `+4.21%`），Weighted F1 = `0.8581`（vs `0.7985` -> `+0.0596`）**；
+  - **严格未查看 `Blind-20,640`（`1,140 NIST16 + 19,500 SID-Set`）**：**P1 `ACC = 86.77% / F1 = 0.8600`**（其中未查看 `NIST16 1,140` 达 **`76.14%`**、未查看 `SID-P1 19,500` 达 **`87.39% / AUC 0.9476`**；全量 `NIST16 1,440` `74.72% / Arbiter +19`，全量 `SID-P1 20,000` **`87.31% / F1 0.8693 / AUC 0.9473`**，全量无格式差 `SID-P2 20,000` **`81.29% / AUC 0.8902 / Arbiter +196`**，Full-9 P2 `81.88% / F1 0.8118`）；
+  - **收尾核验**：AutoDL GPU 归零（`1 / 24,564 MiB`），盘余 `41 GB`，`A2+ (p256=0.25)` 放行前单次试验在 Stage A-102 触发早停（`AS-200 orig=0.8078 < 0.810`）并完成自动清理，所有替代路线彻底闭环。
+
+### 4. Phase 3 (v6.1) 通宵 Probe-First 赛马与两轮大 Gate 实测结案（2027-01-02 05:00 CST，耗时 `2h 35m`，终局裁决 `KEEP_V51_BASELINE`）
+- [x] **Step 0（环境体检与 `Native-Forensic-4View` 24 图单测）**：4 份 `v5.1` 权重远端/本地 SHA256 100% 匹配，盲测 allowlist 负向拦截通过，View 2/3 亚像素对齐误差 `0.0884 px`，CocoGlide 256 裁窗 `<256` 且 8px 对齐，SID-500 View 2/3 `grid_thw` 100% 全同。
+- [x] **Step 1（`Module A` 配对双尺度 `md_step200` 快探）**：`ModA + P8` 推高 `AutoSplice (85.96%/0.9333, +2.63%/+0.0202)`、`CocoGlide (78.81%)`、`SID-P2 (78.60%/0.8832)`，但 `C7 (86.69% < 87.45%)`、`DSO (93.5%)`、`ITW (92.54%)`、`SID-P1 (83.00%)` 回退，按门控锁定 **`Module A = OFF`**（保留缓存进 `2×2` 消融矩阵）。
+- [x] **Step 2（`>832px` 原生 uint8 PNG `M_mmf` 导出）**：导出 2,022 张 `>832px` 无损灰度 PNG（`0%` 失败、仅占 `269.1 MB`、20 图 `max|dz|=9e-5`、`max|dm_max|=4.6e-5`）。
+- [x] **Step 3A / 3B（滑窗审计 + 纯净 `SpecNet-Lite v2` 15 ep）**：开发集 MMFv1 仅 8/4148 触发滑窗无差异；剔除 `native_dslr` 并加入 256 多尺度的 `SpecNet-Lite v2` 虽抬升 `SID-P2 rejpg95 (0.7587)` 与 `CocoGlide (0.5321)`，但 `AutoSplice` 跌至 `0.6464 (best_beta=0.00)`，按门控 **`NO-GO`** 彻底丢弃不留权重。
+- [x] **Step 4（Arbiter v6.0 4 路短探针赛马）**：严格按外部 `AutoSplice-200 + @256` (`0.7*orig + 0.3*@256`) 评比：**`V3_native3view` (`0.7942`)** > `V1_std_4view` (`0.7791`) > `V4_native3view_loc832` (`0.7679`) > `V2_antimiss256` (`0.7556`)；证实手工 View 3 频域伪彩图在冻结自然图像 ViT 上引发过拟合（去 View 3 净涨 `+0.0151`）。
+- [x] **Step 5（P3 条件上游原生探针）**：15 分钟只读核验无干净 `<4GB` 非 832 原生 `CASIA2` 源（拒用 832 版、黑名单 `KhangTruong` 与 15–17 GB 大包），按规则 **SKIPPED**。
+- [x] **大 Gate 1（Astra + Neon + DeepSeek 三方并行只读审）**：`0` 真 P0（Neon/DeepSeek `PASS_WITH_P1`，Astra 单家对预设开发集验收线质疑按反过度防御驳回），顺手修复 `step7_final_ablation_and_cf.py` 3 处 P1 细节，锁定 `V3_native3view` 进 Stage 2。
+- [x] **Step 6–7 & 7b（`V3_native3view` 完整 2-Epoch 精训 + `bs=1` 完整正交消融 + 反事实双对照）**：
+  - `stageB_step24` 外部 `AS-200+@256` 达 `0.8435`（`fp32` 重载与 `bs=1` 重复误差均 `0.000000`），但全 5 套件终评 `4_orig_plus_ArbV6` 为 `C7 86.89% / C6 AUC 0.9135 / FPR 11.6% / CG 77.54% / SID-P1 86.20% / SID-P2 77.20% / Full-9 85.34%`，未过替换胜负线；
+  - **关键顶会反事实铁证**：保比例可变网格 `V3_native3view` 在 SID-P1 50 张原生矩形 AU 裁方反事实检验中失败（`mean(z_sq-z_rect)=+0.7025 > 0.25, AUC=0.5786 > 0.56`），证明可变 `image_grid_thw` 在方形占比 69% 池下经 M-RoPE 泄漏方形偏置；而锁定 **`v5.1 (P8)` 固定 `832×832` 无灰边同网格同口径稳过（`+0.1350 <= 0.25, AUC=0.5184 <= 0.56`）且 `SID-P2 corr_au=-0.1121 <= 0.15` 双反事实全过**！
+  - **最终锁定**：干净保底 **`v5.1`**（C7 `87.20%`, NC1 `83.03%`, C6 AUROC `0.9145`, C6 FPR `9.6%`, Full-9 P1 估 **`85.24%`** vs 论文 `82.32%`），非优 `v6` 权重已清。
+- [x] **大 Gate 2（终局三方审）与 Step 8（收尾、干跑、停卡）**：三方一致通过 Stage 2 实验与保底 `v5.1` 结论（零重训）；唯一 1 轮代码返工修通 Neon/DeepSeek 揪出的 `gate3_oneclick_blind_eval.py` Stage B 参数与 `img_832_path` 2 处真 P0 并补齐完整 Stage C+D；通过双锁拒止测试与 Classic-7 Top-10 干跑（`12.39s`, `0` 盲测触碰）；AutoDL 盘余 `43 GB`、GPU 显存 `1 MiB (0%)` 归零空闲；详见 [overnight_v6_p0_p1_report.md](file:///Users/partrick_star/Desktop/论文最新版/overnight_v6_p0_p1_report.md)，建议直接放行锁定 `v5.1` 执行一次性 Gate 3（20,640 终局盲测）。

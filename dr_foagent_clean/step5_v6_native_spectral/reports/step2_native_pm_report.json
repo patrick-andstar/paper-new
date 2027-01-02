@@ -1,0 +1,19 @@
+{
+  "wall_sec": 807.1,
+  "total_jobs": 2022,
+  "suite_counts": {
+    "hd_png": 278,
+    "c7": 1075,
+    "sid500": 499,
+    "grip": 160,
+    "as": 10
+  },
+  "written": 2022,
+  "skipped": 0,
+  "failed": 0,
+  "disk_mb": 269.1,
+  "verify_n": 20,
+  "max_dz": 9e-05,
+  "max_dm_max": 4.6e-05,
+  "max_u8_roundtrip": 0.001961
+}

@@ -1,0 +1,10 @@
+{
+  "model": "v51_p8_stageB_step12",
+  "n_au": 50,
+  "z_rect_mean": -3.59,
+  "z_sq_mean": -3.455,
+  "mean_diff_sq_minus_rect": 0.135,
+  "auc_sq_vs_rect": 0.5184,
+  "pass": true,
+  "wall_sec": 60.1
+}

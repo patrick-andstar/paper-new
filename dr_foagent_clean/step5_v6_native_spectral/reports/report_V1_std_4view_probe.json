@@ -1,0 +1,87 @@
+{
+  "variant": "V1_std_4view",
+  "variant_cfg": {
+    "refine_large_rgb_box": false,
+    "small_replay_prob": 0.0,
+    "drop_view3": false,
+    "view1_target_side": 768,
+    "desc": "Standard Native-Forensic-4View (V1=768^2 no-up, V2/V3=576^2 native+spectral, V4=512^2 color heat)"
+  },
+  "mode": "probe",
+  "upstream_mode": "orig",
+  "wall_sec": 959.8,
+  "stage_a_hist": [
+    {
+      "orig": {
+        "dis_auc": 0.7816,
+        "aw_auc": 0.8054,
+        "score": 0.7935,
+        "z_mean": -0.03,
+        "z_au": -0.712,
+        "z_tp": 0.762,
+        "z_std": 1.509
+      },
+      "at256": {
+        "dis_auc": 0.7661,
+        "aw_auc": 0.7246,
+        "score": 0.7454,
+        "z_mean": -0.181,
+        "z_au": -0.758,
+        "z_tp": 0.489,
+        "z_std": 1.38
+      },
+      "race_score": 0.7791,
+      "tag": "stageA_step51",
+      "ckpt": "/root/autodl-tmp/dr_foagent_clean/step5_v6_native_spectral/step4_race/V1_std_4view/stageA_step51"
+    },
+    {
+      "orig": {
+        "dis_auc": 0.7795,
+        "aw_auc": 0.8033,
+        "score": 0.7914,
+        "z_mean": -0.167,
+        "z_au": -0.955,
+        "z_tp": 0.749,
+        "z_std": 1.752
+      },
+      "at256": {
+        "dis_auc": 0.7587,
+        "aw_auc": 0.7164,
+        "score": 0.7375,
+        "z_mean": -0.382,
+        "z_au": -1.036,
+        "z_tp": 0.376,
+        "z_std": 1.606
+      },
+      "race_score": 0.7752,
+      "tag": "stageA_step68",
+      "ckpt": "/root/autodl-tmp/dr_foagent_clean/step5_v6_native_spectral/step4_race/V1_std_4view/stageA_step68"
+    }
+  ],
+  "stage_b_hist": [],
+  "winner": {
+    "orig": {
+      "dis_auc": 0.7816,
+      "aw_auc": 0.8054,
+      "score": 0.7935,
+      "z_mean": -0.03,
+      "z_au": -0.712,
+      "z_tp": 0.762,
+      "z_std": 1.509
+    },
+    "at256": {
+      "dis_auc": 0.7661,
+      "aw_auc": 0.7246,
+      "score": 0.7454,
+      "z_mean": -0.181,
+      "z_au": -0.758,
+      "z_tp": 0.489,
+      "z_std": 1.38
+    },
+    "race_score": 0.7791,
+    "tag": "stageA_step51",
+    "ckpt": "/root/autodl-tmp/dr_foagent_clean/step5_v6_native_spectral/step4_race/V1_std_4view/stageA_step51"
+  },
+  "fp32_reload_max_dz": null,
+  "bs1_det_max_dz": null
+}
